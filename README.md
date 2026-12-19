@@ -74,4 +74,23 @@ bird-rf-classifier/
 ├── README.md
 └── requirements.txt
 ```
-> Ghi chú: `step1-3_*.csv` gom các file sạch (`step1–3_clean.csv`) và các file log (`extra_files`, `dup_md5`, `corrupt_files`, `channel_anomalies`, `clamped_boxes`, `invalid_boxes`).
+
+
+## Lý do chọn tỷ lệ chia Stratified Train/Test 80/20
+
+Trên **11,787 ảnh sạch** (200 loài, `41–60` ảnh/loài), nhóm tự chia **Stratified 80/20** (`random_state=42`) thay cho `train_test_split.txt` gốc:
+
+| Tỷ lệ | Tổng Train / Test | Ảnh/loài (Train / Test) | Train con mỗi vòng 5-Fold | Đánh giá |
+| :--- | :---: | :---: | :---: | :--- |
+| **50/50** *(file gốc)* | 5,994 / 5,794 *(11,788 ảnh)* | ~20–30 / ~20–29 | ~16–24 | Thiếu mẫu Train cho RF học 2,316 chiều |
+| **70/30** | ~8,251 / ~3,536 | ~29–42 / ~12–18 | ~23–34 | Loài ít ảnh (41–50) còn mỏng khi chạy 5-Fold |
+| **80/20** *(Đã chọn)* | **9,429 / 2,358** | **~33–48 / ~8–12** | **~26–38** | **Cân bằng tốt nhất cho Train, CV và Test** |
+| **90/10** | ~10,608 / ~1,179 | ~37–54 / ~4–6 | ~30–43 | Test quá mỏng; sai 1 ảnh lệch 16.7%–25%/loài |
+
+**4 lý do cốt lõi:**
+- **Ưu tiên dữ liệu học cho Random Forest:** Huấn luyện từ đầu trên vector thủ công **2,316 chiều** (không *pre-trained*), mức 80/20 tăng thêm **~57%** mẫu Train so với bản gốc (`9,429` vs `5,994`), giúp cây quyết định tách nhánh ổn định hơn.
+- **Đủ mẫu cho `Stratified 5-Fold CV`:** Mỗi vòng lặp chỉ dùng 4/5 tập Train (`64%` tổng dữ liệu ≈ `26–38` ảnh/loài) để huấn luyện và 1/5 (`~6–10` ảnh/loài) để kiểm định, tránh dao động điểm CV ở các loài ít ảnh.
+- **Tập Test đủ tin cậy và gọn nhẹ:** `2,358` ảnh Test (`8–12` ảnh/loài) đảm bảo ổn định khi tính `Top-1`, `Top-3`, `Macro F1` và chạy đối chứng nhanh.
+- **Bắt buộc dùng `Stratified`:** Giữ nguyên tỷ lệ 80/20 đồng đều trên cả 200 loài, tránh dồn lệch các loài ít ảnh (như `006.Least_Auklet`, 41 ảnh).
+
+> **Lưu ý đối chứng:** Do sử dụng chia 80/20 và đã loại 1 ảnh trùng MD5, kết quả thực nghiệm chỉ so sánh nội bộ giữa các mô hình (`RF`, `DT`, `k-NN`, trước/sau `IG-PCA`, `Ablation Study`) trên cùng `data/metadata/splits.csv`, không so trực tiếp với các bài báo dùng bản gốc `5,994 / 5,794`.
