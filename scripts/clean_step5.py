@@ -1,6 +1,10 @@
 # Thống kê
 ## Tổng ảnh sạch 11787 ảnh được lưu ở  data/metadata/splits.csv 
-## Chia 80/20 và 
+## Loại bỏ 1 ảnh trùng MD5 (2 ảnh giống được lưu ở data/metadata/step1_dup_md5.csv)
+## Ảnh hỏng: 0 ảnh
+## Xử lý Bounding box 30 ảnh có Bbox lớn hơn giá trị chiều dài và rộng của ảnh thực tế ( 30 ảnh lỗi nằm ở: data/metadata/step3_clamped_boxes.csv)
+
+## Chia 80/20: số ảnh train(9429), số ảnh test(2358) 
 # 5 loài ít ảnh nhất:
 #  class_id        class_name  clean_images  train_count  test_count
 #         5      Least Auklet            41           33           8
