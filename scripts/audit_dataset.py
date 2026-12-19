@@ -2,7 +2,7 @@
 ## File ảnh gồm: 11796 ảnh
 ## Thống kê từ các file txt chỉ có 11788 ảnh
 ## -> Thừa 8 ảnh trong thư mục ảnh khi tham chiếu tới nhãn
-# Lấy ra list các file ảnh thừa -> file_Thua.csv 
+# Lấy ra list các file ảnh thừa -> step1_file_Thua.csv 
 # Mỗi loại chim có từ : 41-60 ảnh 
 # Có 8 ảnh có cùng một kênh xám(đã chuyển thành kênh màu rgb nên thừa ra 8 ảnh gốc )
 

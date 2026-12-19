@@ -1,6 +1,6 @@
 # Kẹp biên
 ## Có 30 ảnh có bbox vượt quá chiều rộng và chiều cao của ảnh -> truyền thẳng tọa độ vào cv2.grabCut() hoặc mảng numpy trong tiền xử lý sẽ bị báo lỗi hoặc cắt lệch.
-
+## -> Xử lý kẹp biên bằng cách ép tọa độ của bounding box không vượt W và H của ảnh: Lấy max và min < W(của ảnh)
 
 from pathlib import Path
 import pandas as pd

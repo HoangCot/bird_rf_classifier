@@ -8,7 +8,7 @@
 
 
 ### -> Sau khi check trùng thì còn 11.787 ảnh( trùng 1 ở loại chim:  058.Pigeon_Guillemot)
-
+### -> Lấy thông tin của 2 ảnh trùng lưu ở file: data/metadata/step1_dup_md5.csv
 import hashlib
 from pathlib import Path
 import pandas as pd

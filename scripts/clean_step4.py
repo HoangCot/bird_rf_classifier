@@ -1,3 +1,6 @@
+# Kiểm tra khớp image_id với 3 file txt gốc
+## tham chiếu dữ liệu đến lớp thuộc tính attributes để lấy info cho chim lưu ở data/metadata/bird_info.csv 
+
 import json
 import re
 from pathlib import Path
