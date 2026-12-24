@@ -1,0 +1,79 @@
+{
+  "ok": true,
+  "counts": {
+    "total": 11787,
+    "by_split": {
+      "train": 9429,
+      "test": 2358
+    }
+  },
+  "status_counts": {
+    "fallback_empty_mask": 393,
+    "fallback_full_frame": 1,
+    "grabcut_ok": 11393
+  },
+  "fallback_counts": {
+    "fallback_full_frame": 1,
+    "fallback_empty_mask": 393,
+    "fallback_grabcut_error": 0
+  },
+  "files": {
+    "index_rows": 11787,
+    "timings_rows": 11787,
+    "png_images": 11787,
+    "png_masks": 11787,
+    "min_foreground_fraction": 0.00518798828125,
+    "mean_foreground_fraction": 0.28273297772108574,
+    "median_foreground_fraction": 0.26495361328125,
+    "max_foreground_fraction": 1.0
+  },
+  "feature_spec": {
+    "version": 1,
+    "feature_dim": 2316,
+    "dtype": "float32",
+    "layout": {
+      "hsv": {
+        "start": 0,
+        "stop": 512,
+        "dim": 512
+      },
+      "hog": {
+        "start": 512,
+        "stop": 2276,
+        "dim": 1764
+      },
+      "lbp": {
+        "start": 2276,
+        "stop": 2316,
+        "dim": 40
+      }
+    },
+    "libraries": {
+      "python": "3.12.6",
+      "numpy": "2.5.5",
+      "opencv": "5.1.0",
+      "scikit-image": "0.26.0",
+      "pandas": "3.1.2"
+    }
+  },
+  "timings_ms": {
+    "total": 7865623.717000431,
+    "mean": 667.3134569441276,
+    "median": 406.7252000022563,
+    "p95": 2328.920929999727,
+    "mean_load": 17.827136489379026,
+    "mean_preprocess": 638.041543200129,
+    "mean_extract": 6.245694281861683,
+    "mean_save": 5.199082972757883,
+    "estimated_full_dataset_seconds": 7865.6237170004315,
+    "estimated_full_dataset_minutes": 131.09372861667387
+  },
+  "wall_seconds": 7868.535692099998,
+  "recheck": {
+    "mode": "all",
+    "checked": 11787,
+    "max_abs_diff": 0.0,
+    "atol": 1e-06
+  },
+  "verification_seconds": 99.23216289999255
+}
