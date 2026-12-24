@@ -1,0 +1,23 @@
+# Bird RF Classifier — môi trường đã chạy toàn bộ 11.787 ảnh: Python 3.12.6
+# Cài đặt: python -m pip install -r requirements.txt
+
+# Tiền xử lý, trích xuất đặc trưng và build_features.py (src/, scripts/)
+numpy==2.5.5
+opencv-python==5.1.0.95
+scikit-image==0.26.0
+pandas==3.1.2
+
+# Đọc/ghi ảnh trong scripts/clean_step*.py và tests/
+Pillow==13.0.0
+
+# Kiểm thử (pytest -q)
+pytest==9.2.0
+
+# Ghi chú:
+# - Trên máy chủ không cần giao diện có thể thay opencv-python bằng
+#   opencv-python-headless==5.1.0.95 (không cài đồng thời cả hai).
+# - scipy, imageio, tifffile, networkx, lazy-loader, packaging, iniconfig, pluggy
+#   được cài tự động làm phụ thuộc của scikit-image / pytest.
+# - scripts/clean_step5.py (tạo splits.csv) và giai đoạn huấn luyện Random Forest
+#   cần thêm scikit-learn; gói này chưa cài trong môi trường hiện tại nên không
+#   khóa phiên bản ở đây.
