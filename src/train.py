@@ -58,11 +58,20 @@ from src.feature_selection import (
 DEFAULT_FEATURE_CANDIDATES: list[dict[str, Any]] = [
     {"label": "raw_scaled", "ig_k": None, "pca_n_components": None},
     {"label": "ig_1500_only", "ig_k": 1500, "pca_n_components": None},
+    {"label": "ig_1100_only", "ig_k": 1100, "pca_n_components": None},
+    {"label": "ig_800_only", "ig_k": 800, "pca_n_components": None},
     {"label": "pca_95_only", "ig_k": None, "pca_n_components": 0.95},
     {"label": "ig_1500_pca_95", "ig_k": 1500, "pca_n_components": 0.95},
     {"label": "ig_1200_pca_95", "ig_k": 1200, "pca_n_components": 0.95},
     {"label": "ig_1200_pca_90", "ig_k": 1200, "pca_n_components": 0.90},
     {"label": "ig_1000_pca_256", "ig_k": 1000, "pca_n_components": 256},
+]
+
+IG_ONLY_FEATURE_CANDIDATES: list[dict[str, Any]] = [
+    {"label": "ig_500_only", "ig_k": 500, "pca_n_components": None},
+    {"label": "ig_800_only", "ig_k": 800, "pca_n_components": None},
+    {"label": "ig_1100_only", "ig_k": 1100, "pca_n_components": None},
+    {"label": "ig_1500_only", "ig_k": 1500, "pca_n_components": None},
 ]
 
 QUICK_FEATURE_CANDIDATES: list[dict[str, Any]] = [
@@ -82,9 +91,9 @@ BASELINE_RF_PARAMS: dict[str, Any] = {
 
 # Không gian tìm kiếm cho Randomized Search (Giai đoạn 2)
 RF_RANDOMIZED_SPACE: dict[str, list[Any]] = {
-    "n_estimators": [200, 300, 500],
-    "max_depth": [None, 20, 30, 40],
-    "max_features": ["sqrt", "log2", 0.1],
+    "n_estimators": [300, 500],
+    "max_depth": [None, 30, 40],
+    "max_features": ["sqrt", "log2", 0.05],
     "min_samples_split": [2, 5, 10],
     "min_samples_leaf": [1, 2],
     "class_weight": [None, "balanced", "balanced_subsample"],
@@ -454,6 +463,7 @@ def tune_feature_pipeline_and_rf(
     n_iter: int = 20,
     scoring: str = "macro_f1",
     require_ig_pca: bool = True,
+    feature_mode: str = "all",
     mi_neighbors: int = 3,
     feature_candidates: list[dict[str, Any]] | None = None,
     rf_candidates: list[dict[str, Any]] | None = None,
@@ -487,11 +497,23 @@ def tune_feature_pipeline_and_rf(
     fold_cache: dict[tuple[int, int | None, str, int | float | None], dict[str, Any]] = {}
 
     # ----- Giai đoạn 1: Chọn cấu hình IG + PCA -----
-    raw_feat_candidates = (
-        feature_candidates
-        if feature_candidates is not None
-        else (QUICK_FEATURE_CANDIDATES if search_mode == "quick" else DEFAULT_FEATURE_CANDIDATES)
-    )
+    if feature_candidates is not None:
+        raw_feat_candidates = feature_candidates
+    elif search_mode == "quick":
+        raw_feat_candidates = QUICK_FEATURE_CANDIDATES
+    elif feature_mode == "ig_only":
+        raw_feat_candidates = IG_ONLY_FEATURE_CANDIDATES
+    elif feature_mode == "ig_pca":
+        raw_feat_candidates = [
+            c for c in DEFAULT_FEATURE_CANDIDATES
+            if c["ig_k"] is not None and c["pca_n_components"] is not None
+        ]
+    elif feature_mode == "all":
+        raw_feat_candidates = DEFAULT_FEATURE_CANDIDATES
+    else:
+        raise ValueError(
+            f"feature_mode không hợp lệ: {feature_mode!r}. Chọn 'all', 'ig_only' hoặc 'ig_pca'."
+        )
     feat_candidates = _normalize_feature_candidates(raw_feat_candidates, n_features=X_tr.shape[1])
 
     stage1_rf = dict(BASELINE_RF_PARAMS)
@@ -649,6 +671,7 @@ def train_and_save_best_model(
     n_iter: int = 20,
     scoring: str = "macro_f1",
     require_ig_pca: bool = True,
+    feature_mode: str = "all",
     mi_neighbors: int = 3,
     random_state: int = RANDOM_STATE,
     n_jobs: int = -1,
@@ -674,6 +697,7 @@ def train_and_save_best_model(
         n_iter=n_iter,
         scoring=scoring,
         require_ig_pca=require_ig_pca,
+        feature_mode=feature_mode,
         mi_neighbors=mi_neighbors,
         random_state=random_state,
         n_jobs=n_jobs,
@@ -827,6 +851,12 @@ def main() -> None:
     parser.add_argument("--random-state", type=int, default=RANDOM_STATE)
     parser.add_argument("--n-jobs", type=int, default=-1)
     parser.add_argument(
+        "--feature-mode",
+        choices=["all", "ig_only", "ig_pca"],
+        default="all",
+        help="Nhóm cấu hình đặc trưng đánh giá ở Giai đoạn 1 (mặc định: all).",
+    )
+    parser.add_argument(
         "--allow-no-reduction",
         action="store_true",
         help="Cho phép Giai đoạn 1 chọn phương án không dùng IG hoặc không dùng PCA.",
@@ -846,6 +876,7 @@ def main() -> None:
         n_iter=args.n_iter,
         scoring=args.scoring,
         require_ig_pca=not args.allow_no_reduction,
+        feature_mode=args.feature_mode,
         mi_neighbors=args.mi_neighbors,
         random_state=args.random_state,
         n_jobs=args.n_jobs,
