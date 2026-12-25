@@ -1,0 +1,52 @@
+{
+  "created_at_utc": "2026-12-25T06:59:20.067101+00:00",
+  "sklearn_version": "1.10.0",
+  "random_state": 42,
+  "cv_splits": 5,
+  "search_mode": "randomized",
+  "scoring": "macro_f1",
+  "require_ig_pca": false,
+  "n_train_samples": 9429,
+  "n_classes": 200,
+  "feature_dimensions": {
+    "input": 2316,
+    "after_ig": 1100,
+    "after_pca": 1100,
+    "pca_cumulative_variance": null
+  },
+  "best_feature_config": {
+    "ig_k": 1100,
+    "pca_n_components": null
+  },
+  "best_rf_params": {
+    "n_estimators": 500,
+    "max_depth": null,
+    "max_features": "sqrt",
+    "min_samples_split": 5,
+    "min_samples_leaf": 1,
+    "class_weight": "balanced_subsample"
+  },
+  "best_cv_metrics": {
+    "top1_acc_mean": 0.2543209633457192,
+    "top1_acc_std": 0.005671378024149649,
+    "top3_acc_mean": 0.41976799592698966,
+    "top3_acc_std": 0.009363497502204023,
+    "macro_f1_mean": 0.23248502269693586,
+    "macro_f1_std": 0.0023144794223253504
+  },
+  "test_sanity_metrics": {
+    "top1_acc": 0.273960983884648,
+    "top3_acc": 0.4393553859202714,
+    "macro_f1": 0.2539087048945159
+  },
+  "timing_sec": {
+    "final_fit": 165.32,
+    "total": 3794.91
+  },
+  "artifacts": {
+    "scaler": "E:\\vscode\\bird_rf_classifier\\models\\scaler.joblib",
+    "selector_pca": "E:\\vscode\\bird_rf_classifier\\models\\selector_pca.joblib",
+    "rf_model": "E:\\vscode\\bird_rf_classifier\\models\\rf_model.joblib",
+    "cv_results_csv": "E:\\vscode\\bird_rf_classifier\\models\\rf_cv_results.csv"
+  }
+}

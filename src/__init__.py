@@ -1,1 +1,1 @@
-"""Mã nguồn dùng chung cho pipeline Bird RF Classifier."""
+"""Bird RF Classifier core source package."""
