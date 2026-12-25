@@ -1,18 +1,17 @@
 """Huấn luyện và tối ưu siêu tham số Random Forest bằng Stratified 5-Fold CV.
 
 Module phụ trách bởi Sáng (Thành viên 3):
-- Kết hợp ``StandardScaler`` + ``Information Gain (mutual_info_classif)`` + ``PCA``
-  bên trong từng fold của ``StratifiedKFold(n_splits=5)`` để tuyệt đối không gây
-  rò rỉ dữ liệu (data leakage).
-- Tối ưu hóa thời gian chạy bằng kỹ thuật cache kết quả chuẩn hóa, điểm IG và PCA
-  theo từng fold (chỉ tính ``mutual_info_classif`` đúng 1 lần/fold thay vì lặp lại
+- Kết hợp ``StandardScaler`` + chọn lọc đặc trưng ``Information Gain``
+  (``mutual_info_classif``) bên trong từng fold của ``StratifiedKFold(n_splits=5)``
+  để tuyệt đối không gây rò rỉ dữ liệu (data leakage).
+- Tối ưu thời gian chạy bằng kỹ thuật cache kết quả chuẩn hóa và điểm IG theo
+  từng fold (chỉ tính ``mutual_info_classif`` đúng 1 lần/fold thay vì lặp lại
   theo từng tổ hợp siêu tham số Random Forest).
 - Lưu 3 artifact chính thức:
   - ``models/scaler.joblib``
-  - ``models/selector_pca.joblib``
+  - ``models/selector_pca.joblib`` (thuần ``SelectKBest`` Information Gain)
   - ``models/rf_model.joblib``
-  cùng bảng nhật ký CV ``models/rf_cv_results.csv`` và ``models/rf_train_summary.json``
-  phục vụ phần báo cáo tối ưu siêu tham số.
+  cùng bảng nhật ký CV ``models/rf_cv_results.csv`` và ``models/rf_train_summary.json``.
 """
 
 from __future__ import annotations
@@ -43,7 +42,6 @@ from src.feature_selection import (
     FEATURES_DIR,
     MODELS_DIR,
     RANDOM_STATE,
-    _resolve_pca_step,
     build_scaler,
     compute_information_gain,
     fit_transform_features,
@@ -54,30 +52,19 @@ from src.feature_selection import (
     validate_labels,
 )
 
-# Các cấu hình đặc trưng thử nghiệm ở Giai đoạn 1 (so sánh trực tiếp trước/sau IG & PCA)
+# Các ngưỡng chọn lọc đặc trưng Information Gain ở Giai đoạn 1
 DEFAULT_FEATURE_CANDIDATES: list[dict[str, Any]] = [
-    {"label": "raw_scaled", "ig_k": None, "pca_n_components": None},
-    {"label": "ig_1500_only", "ig_k": 1500, "pca_n_components": None},
-    {"label": "ig_1100_only", "ig_k": 1100, "pca_n_components": None},
-    {"label": "ig_800_only", "ig_k": 800, "pca_n_components": None},
-    {"label": "pca_95_only", "ig_k": None, "pca_n_components": 0.95},
-    {"label": "ig_1500_pca_95", "ig_k": 1500, "pca_n_components": 0.95},
-    {"label": "ig_1200_pca_95", "ig_k": 1200, "pca_n_components": 0.95},
-    {"label": "ig_1200_pca_90", "ig_k": 1200, "pca_n_components": 0.90},
-    {"label": "ig_1000_pca_256", "ig_k": 1000, "pca_n_components": 256},
-]
-
-IG_ONLY_FEATURE_CANDIDATES: list[dict[str, Any]] = [
-    {"label": "ig_500_only", "ig_k": 500, "pca_n_components": None},
-    {"label": "ig_800_only", "ig_k": 800, "pca_n_components": None},
-    {"label": "ig_1100_only", "ig_k": 1100, "pca_n_components": None},
-    {"label": "ig_1500_only", "ig_k": 1500, "pca_n_components": None},
+    {"label": "raw_scaled", "ig_k": None},
+    {"label": "ig_500", "ig_k": 500},
+    {"label": "ig_800", "ig_k": 800},
+    {"label": "ig_1100", "ig_k": 1100},
+    {"label": "ig_1500", "ig_k": 1500},
 ]
 
 QUICK_FEATURE_CANDIDATES: list[dict[str, Any]] = [
-    {"label": "raw_scaled", "ig_k": None, "pca_n_components": None},
-    {"label": "ig_1200_pca_95", "ig_k": 1200, "pca_n_components": 0.95},
-    {"label": "ig_1000_pca_90", "ig_k": 1000, "pca_n_components": 0.90},
+    {"label": "raw_scaled", "ig_k": None},
+    {"label": "ig_1100", "ig_k": 1100},
+    {"label": "ig_800", "ig_k": 800},
 ]
 
 BASELINE_RF_PARAMS: dict[str, Any] = {
@@ -103,7 +90,7 @@ RF_RANDOMIZED_SPACE: dict[str, list[Any]] = {
 RF_CURATED_GRID: dict[str, list[Any]] = {
     "n_estimators": [300, 500],
     "max_depth": [None, 30],
-    "max_features": ["sqrt", "log2", 0.1],
+    "max_features": ["sqrt", "log2", 0.05],
     "min_samples_split": [2, 5],
     "min_samples_leaf": [1],
     "class_weight": [None, "balanced_subsample"],
@@ -255,15 +242,13 @@ def prepare_cv_folds(
     return folds
 
 
-def get_fold_transformed_features(
+def get_fold_selected_features(
     fold_data: dict[str, Any],
     ig_k: int | None,
-    pca_n_components: int | float | None,
-    cache: dict[tuple[int, int | None, str, int | float | None], dict[str, Any]] | None = None,
-    random_state: int = RANDOM_STATE,
+    cache: dict[tuple[int, int | None], dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
-    """Áp dụng IG + PCA trên từng fold (có cache để không tính lại khi dò RF)."""
-    key = (int(fold_data["fold_idx"]), ig_k, type(pca_n_components).__name__, pca_n_components)
+    """Áp dụng chọn lọc Information Gain trên từng fold (có cache theo fold)."""
+    key = (int(fold_data["fold_idx"]), ig_k)
     if cache is not None and key in cache:
         return cache[key]
 
@@ -272,32 +257,13 @@ def get_fold_transformed_features(
     ig_scores: np.ndarray = fold_data["ig_scores"]
 
     selected_idx = select_top_k_indices(ig_scores, ig_k)
-    X_tr_ig = X_tr_scaled[:, selected_idx]
-    X_val_ig = X_val_scaled[:, selected_idx]
-    n_after_ig = int(X_tr_ig.shape[1])
-
-    pca_step = _resolve_pca_step(
-        pca_n_components=pca_n_components,
-        n_samples=X_tr_ig.shape[0],
-        n_features_after_ig=n_after_ig,
-        random_state=random_state,
-    )
-
-    if pca_step == "passthrough":
-        X_tr_out = X_tr_ig
-        X_val_out = X_val_ig
-        cum_var = float("nan")
-    else:
-        X_tr_out = np.asarray(pca_step.fit_transform(X_tr_ig), dtype=np.float32)
-        X_val_out = np.asarray(pca_step.transform(X_val_ig), dtype=np.float32)
-        cum_var = float(np.sum(pca_step.explained_variance_ratio_))
+    X_tr_out = X_tr_scaled[:, selected_idx]
+    X_val_out = X_val_scaled[:, selected_idx]
 
     payload = {
         "X_tr": X_tr_out,
         "X_val": X_val_out,
-        "n_features_after_ig": n_after_ig,
         "n_features_out": int(X_tr_out.shape[1]),
-        "pca_cum_var": cum_var,
     }
     if cache is not None:
         cache[key] = payload
@@ -307,30 +273,25 @@ def get_fold_transformed_features(
 def evaluate_rf_cv(
     prepared_folds: list[dict[str, Any]],
     ig_k: int | None,
-    pca_n_components: int | float | None,
     rf_params: dict[str, Any],
-    fold_feature_cache: dict[tuple[int, int | None, str, int | float | None], dict[str, Any]] | None = None,
+    fold_feature_cache: dict[tuple[int, int | None], dict[str, Any]] | None = None,
     random_state: int = RANDOM_STATE,
     n_jobs: int = -1,
     stage: str = "cv",
     label: str = "",
 ) -> dict[str, Any]:
-    """Đánh giá một cấu hình (IG, PCA, RandomForest) trên toàn bộ các fold CV."""
+    """Đánh giá một cấu hình (IG, RandomForest) trên toàn bộ các fold CV."""
     t0 = time.perf_counter()
     top1_list: list[float] = []
     top3_list: list[float] = []
     f1_list: list[float] = []
-    n_after_ig_list: list[int] = []
     n_out_list: list[int] = []
-    cum_var_list: list[float] = []
 
     for fold in prepared_folds:
-        feats = get_fold_transformed_features(
+        feats = get_fold_selected_features(
             fold_data=fold,
             ig_k=ig_k,
-            pca_n_components=pca_n_components,
             cache=fold_feature_cache,
-            random_state=random_state,
         )
         clf = build_rf_classifier(
             rf_params=rf_params,
@@ -351,10 +312,7 @@ def evaluate_rf_cv(
         top1_list.append(metrics["top1_acc"])
         top3_list.append(metrics["top3_acc"])
         f1_list.append(metrics["macro_f1"])
-        n_after_ig_list.append(feats["n_features_after_ig"])
         n_out_list.append(feats["n_features_out"])
-        if np.isfinite(feats["pca_cum_var"]):
-            cum_var_list.append(feats["pca_cum_var"])
 
     elapsed = time.perf_counter() - t0
     merged_rf = dict(BASELINE_RF_PARAMS)
@@ -364,10 +322,7 @@ def evaluate_rf_cv(
         "stage": stage,
         "label": label,
         "ig_k": ig_k,
-        "pca_n_components": pca_n_components,
-        "n_features_after_ig": int(round(float(np.mean(n_after_ig_list)))),
-        "n_features_out_mean": float(np.mean(n_out_list)),
-        "pca_cum_var_mean": float(np.mean(cum_var_list)) if cum_var_list else None,
+        "n_features_out": int(round(float(np.mean(n_out_list)))),
         "n_estimators": merged_rf["n_estimators"],
         "max_depth": merged_rf["max_depth"],
         "max_features": merged_rf["max_features"],
@@ -395,7 +350,7 @@ def _rank_key(row: dict[str, Any], primary_col: str) -> tuple[float, float, floa
 
 def generate_rf_candidates(
     search_mode: str = "randomized",
-    n_iter: int = 20,
+    n_iter: int = 10,
     random_state: int = RANDOM_STATE,
 ) -> list[dict[str, Any]]:
     """Sinh danh sách cấu hình siêu tham số Random Forest theo chế độ tìm kiếm."""
@@ -432,24 +387,20 @@ def _normalize_feature_candidates(
     candidates: list[dict[str, Any]],
     n_features: int,
 ) -> list[dict[str, Any]]:
-    """Điều chỉnh ig_k vượt quá số chiều (hữu ích khi test trên dữ liệu nhỏ)."""
+    """Điều chỉnh ig_k nếu lớn hơn số chiều (hữu ích khi test trên dữ liệu nhỏ)."""
     normalized: list[dict[str, Any]] = []
-    seen: set[tuple[int | None, int | float | None]] = set()
+    seen: set[int | None] = set()
     for item in candidates:
         ig_k = item["ig_k"]
         if ig_k is not None and ig_k >= n_features:
-            # Nếu dữ liệu nhỏ hơn mặc định (ví dụ test giả lập), thu tỷ lệ về ~60% số chiều
             ig_k = max(2, int(round(n_features * 0.6)))
-        pca_n = item["pca_n_components"]
-        sig = (ig_k, pca_n)
-        if sig in seen:
+        if ig_k in seen:
             continue
-        seen.add(sig)
+        seen.add(ig_k)
         normalized.append(
             {
-                "label": item.get("label", f"ig_{ig_k}_pca_{pca_n}"),
+                "label": item.get("label", f"ig_{ig_k}"),
                 "ig_k": ig_k,
-                "pca_n_components": pca_n,
             }
         )
     return normalized
@@ -460,10 +411,8 @@ def tune_feature_pipeline_and_rf(
     y_train: np.ndarray,
     cv_splits: int = 5,
     search_mode: str = "randomized",
-    n_iter: int = 20,
+    n_iter: int = 10,
     scoring: str = "macro_f1",
-    require_ig_pca: bool = True,
-    feature_mode: str = "all",
     mi_neighbors: int = 3,
     feature_candidates: list[dict[str, Any]] | None = None,
     rf_candidates: list[dict[str, Any]] | None = None,
@@ -473,8 +422,8 @@ def tune_feature_pipeline_and_rf(
 ) -> dict[str, Any]:
     """Chạy quy trình tối ưu 2 giai đoạn trên tập Train bằng Stratified K-Fold CV.
 
-    - Giai đoạn 1: So sánh các phương án (không giảm chiều, chỉ IG, chỉ PCA, IG+PCA).
-    - Giai đoạn 2: Dò siêu tham số Random Forest trên cấu hình đặc trưng tốt nhất.
+    - Giai đoạn 1: Chọn ngưỡng số chiều Information Gain (``ig_k``) tốt nhất.
+    - Giai đoạn 2: Dò siêu tham số Random Forest trên tập đặc trưng đã chọn.
     """
     if scoring not in VALID_SCORING_KEYS:
         raise ValueError(
@@ -494,26 +443,16 @@ def tune_feature_pipeline_and_rf(
         n_jobs=n_jobs,
         verbose=verbose,
     )
-    fold_cache: dict[tuple[int, int | None, str, int | float | None], dict[str, Any]] = {}
+    fold_cache: dict[tuple[int, int | None], dict[str, Any]] = {}
 
-    # ----- Giai đoạn 1: Chọn cấu hình IG + PCA -----
+    # ----- Giai đoạn 1: Chọn ngưỡng Information Gain (ig_k) -----
     if feature_candidates is not None:
         raw_feat_candidates = feature_candidates
     elif search_mode == "quick":
         raw_feat_candidates = QUICK_FEATURE_CANDIDATES
-    elif feature_mode == "ig_only":
-        raw_feat_candidates = IG_ONLY_FEATURE_CANDIDATES
-    elif feature_mode == "ig_pca":
-        raw_feat_candidates = [
-            c for c in DEFAULT_FEATURE_CANDIDATES
-            if c["ig_k"] is not None and c["pca_n_components"] is not None
-        ]
-    elif feature_mode == "all":
-        raw_feat_candidates = DEFAULT_FEATURE_CANDIDATES
     else:
-        raise ValueError(
-            f"feature_mode không hợp lệ: {feature_mode!r}. Chọn 'all', 'ig_only' hoặc 'ig_pca'."
-        )
+        raw_feat_candidates = DEFAULT_FEATURE_CANDIDATES
+
     feat_candidates = _normalize_feature_candidates(raw_feat_candidates, n_features=X_tr.shape[1])
 
     stage1_rf = dict(BASELINE_RF_PARAMS)
@@ -522,13 +461,14 @@ def tune_feature_pipeline_and_rf(
 
     stage1_rows: list[dict[str, Any]] = []
     if verbose:
-        print(f"\n=== Giai đoạn 1: Đánh giá {len(feat_candidates)} cấu hình IG / PCA ({cv_splits}-Fold CV) ===")
+        print(
+            f"\n=== Giai đoạn 1: Đánh giá {len(feat_candidates)} ngưỡng Information Gain ({cv_splits}-Fold CV) ==="
+        )
 
     for idx, cfg in enumerate(feat_candidates, start=1):
         row = evaluate_rf_cv(
             prepared_folds=prepared_folds,
             ig_k=cfg["ig_k"],
-            pca_n_components=cfg["pca_n_components"],
             rf_params=stage1_rf,
             fold_feature_cache=fold_cache,
             random_state=random_state,
@@ -539,25 +479,19 @@ def tune_feature_pipeline_and_rf(
         stage1_rows.append(row)
         if verbose:
             print(
-                f"  [{idx}/{len(feat_candidates)}] {cfg['label']:18s} | "
-                f"dim={row['n_features_out_mean']:.0f} | "
+                f"  [{idx}/{len(feat_candidates)}] {cfg['label']:14s} | "
+                f"dim={row['n_features_out']:4d} | "
                 f"Top-1={row['cv_top1_mean']:.4f} | Top-3={row['cv_top3_mean']:.4f} | "
                 f"Macro-F1={row['cv_macro_f1_mean']:.4f} ({row['fit_time_sec']:.1f}s)"
             )
 
-    eligible_stage1 = [
-        r for r in stage1_rows
-        if (r["ig_k"] is not None and r["pca_n_components"] is not None)
-    ]
-    pool_stage1 = eligible_stage1 if (require_ig_pca and eligible_stage1) else stage1_rows
-    best_stage1 = max(pool_stage1, key=lambda r: _rank_key(r, primary_col))
+    best_stage1 = max(stage1_rows, key=lambda r: _rank_key(r, primary_col))
     best_ig_k = best_stage1["ig_k"]
-    best_pca_n = best_stage1["pca_n_components"]
 
     if verbose:
         print(
-            f"--> Chọn cấu hình đặc trưng tốt nhất: {best_stage1['label']} "
-            f"(ig_k={best_ig_k}, pca={best_pca_n}, {scoring}={best_stage1[primary_col]:.4f})"
+            f"--> Chọn ngưỡng Information Gain tốt nhất: {best_stage1['label']} "
+            f"(ig_k={best_ig_k}, {scoring}={best_stage1[primary_col]:.4f})"
         )
 
     # ----- Giai đoạn 2: Dò siêu tham số Random Forest -----
@@ -579,7 +513,6 @@ def tune_feature_pipeline_and_rf(
         row = evaluate_rf_cv(
             prepared_folds=prepared_folds,
             ig_k=best_ig_k,
-            pca_n_components=best_pca_n,
             rf_params=rf_cfg,
             fold_feature_cache=fold_cache,
             random_state=random_state,
@@ -618,7 +551,6 @@ def tune_feature_pipeline_and_rf(
     cv_results_df = pd.DataFrame(stage1_rows + stage2_rows)
     return {
         "best_ig_k": best_ig_k,
-        "best_pca_n_components": best_pca_n,
         "best_rf_params": best_rf_params,
         "best_stage1_row": best_stage1,
         "best_stage2_row": best_stage2,
@@ -668,10 +600,8 @@ def train_and_save_best_model(
     expected_dim: int | None = EXPECTED_FEATURE_DIM,
     cv_splits: int = 5,
     search_mode: str = "randomized",
-    n_iter: int = 20,
+    n_iter: int = 10,
     scoring: str = "macro_f1",
-    require_ig_pca: bool = True,
-    feature_mode: str = "all",
     mi_neighbors: int = 3,
     random_state: int = RANDOM_STATE,
     n_jobs: int = -1,
@@ -696,8 +626,6 @@ def train_and_save_best_model(
         search_mode=search_mode,
         n_iter=n_iter,
         scoring=scoring,
-        require_ig_pca=require_ig_pca,
-        feature_mode=feature_mode,
         mi_neighbors=mi_neighbors,
         random_state=random_state,
         n_jobs=n_jobs,
@@ -713,7 +641,6 @@ def train_and_save_best_model(
         y_train=y_train,
         X_test=data.get("X_test"),
         ig_k=tuning["best_ig_k"],
-        pca_n_components=tuning["best_pca_n_components"],
         mi_neighbors=mi_neighbors,
         random_state=random_state,
         n_jobs=n_jobs,
@@ -732,7 +659,7 @@ def train_and_save_best_model(
 
     scaler_path, selector_path = save_feature_artifacts(
         scaler=fitted["scaler"],
-        selector_pca=fitted["selector_pca"],
+        selector=fitted["selector"],
         models_dir=out_dir,
         compress=compress,
     )
@@ -760,18 +687,14 @@ def train_and_save_best_model(
         "cv_splits": int(cv_splits),
         "search_mode": search_mode,
         "scoring": scoring,
-        "require_ig_pca": bool(require_ig_pca),
         "n_train_samples": int(X_train.shape[0]),
         "n_classes": int(len(best_rf.classes_)),
         "feature_dimensions": {
             "input": int(fitted["n_features_in"]),
-            "after_ig": int(fitted["n_features_after_ig"]),
-            "after_pca": int(fitted["n_features_out"]),
-            "pca_cumulative_variance": fitted["cumulative_variance"],
+            "selected_ig": int(fitted["n_features_out"]),
         },
         "best_feature_config": {
             "ig_k": tuning["best_ig_k"],
-            "pca_n_components": tuning["best_pca_n_components"],
         },
         "best_rf_params": tuning["best_rf_params"],
         "best_cv_metrics": {
@@ -789,7 +712,7 @@ def train_and_save_best_model(
         },
         "artifacts": {
             "scaler": str(scaler_path),
-            "selector_pca": str(selector_path),
+            "selector": str(selector_path),
             "rf_model": str(rf_path),
             "cv_results_csv": str(cv_csv_path),
         },
@@ -801,11 +724,9 @@ def train_and_save_best_model(
 
     if verbose:
         print(
-            f"Giảm chiều cuối cùng: {fitted['n_features_in']} -> "
-            f"IG({fitted['n_features_after_ig']}) -> PCA({fitted['n_features_out']})"
+            f"Chọn lọc đặc trưng cuối cùng: {fitted['n_features_in']} -> "
+            f"IG({fitted['n_features_out']})"
         )
-        if fitted["cumulative_variance"] is not None:
-            print(f"Tổng phương sai PCA giữ lại: {fitted['cumulative_variance'] * 100:.2f}%")
         if test_metrics is not None:
             print(
                 f"[Test Sanity Check] Top-1={test_metrics['top1_acc']:.4f} | "
@@ -824,7 +745,7 @@ def train_and_save_best_model(
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Huấn luyện & tối ưu Random Forest bằng Stratified 5-Fold CV."
+        description="Huấn luyện & tối ưu Random Forest (StandardScaler + Information Gain) bằng Stratified 5-Fold CV."
     )
     parser.add_argument("--features-dir", type=Path, default=FEATURES_DIR)
     parser.add_argument("--models-dir", type=Path, default=MODELS_DIR)
@@ -837,7 +758,7 @@ def main() -> None:
     parser.add_argument(
         "--n-iter",
         type=int,
-        default=20,
+        default=10,
         help="Số cấu hình RF thử trong chế độ randomized.",
     )
     parser.add_argument("--cv-splits", type=int, default=5)
@@ -850,17 +771,6 @@ def main() -> None:
     parser.add_argument("--mi-neighbors", type=int, default=3)
     parser.add_argument("--random-state", type=int, default=RANDOM_STATE)
     parser.add_argument("--n-jobs", type=int, default=-1)
-    parser.add_argument(
-        "--feature-mode",
-        choices=["all", "ig_only", "ig_pca"],
-        default="all",
-        help="Nhóm cấu hình đặc trưng đánh giá ở Giai đoạn 1 (mặc định: all).",
-    )
-    parser.add_argument(
-        "--allow-no-reduction",
-        action="store_true",
-        help="Cho phép Giai đoạn 1 chọn phương án không dùng IG hoặc không dùng PCA.",
-    )
     parser.add_argument(
         "--skip-test-eval",
         action="store_true",
@@ -875,8 +785,6 @@ def main() -> None:
         search_mode=args.search_mode,
         n_iter=args.n_iter,
         scoring=args.scoring,
-        require_ig_pca=not args.allow_no_reduction,
-        feature_mode=args.feature_mode,
         mi_neighbors=args.mi_neighbors,
         random_state=args.random_state,
         n_jobs=args.n_jobs,
