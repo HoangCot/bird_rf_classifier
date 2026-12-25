@@ -94,3 +94,13 @@ Trên **11,787 ảnh sạch** (200 loài, `41–60` ảnh/loài), nhóm tự chi
 - **Bắt buộc dùng `Stratified`:** Giữ nguyên tỷ lệ 80/20 đồng đều trên cả 200 loài, tránh dồn lệch các loài ít ảnh (như `006.Least_Auklet`, 41 ảnh).
 
 > **Lưu ý đối chứng:** Do sử dụng chia 80/20 và đã loại 1 ảnh trùng MD5, kết quả thực nghiệm chỉ so sánh nội bộ giữa các mô hình (`RF`, `DT`, `k-NN`, trước/sau `IG-PCA`, `Ablation Study`) trên cùng `data/metadata/splits.csv`, không so trực tiếp với các bài báo dùng bản gốc `5,994 / 5,794`.
+
+## Báo cáo tiền xử lý và trích xuất đặc trưng
+
+- Báo cáo Mốc 3–4: [docs/bao-cao-tien-xu-ly-va-trich-xuat-dac-trung.md](docs/bao-cao-tien-xu-ly-va-trich-xuat-dac-trung.md)
+- Hình minh họa: `reports/figures/pipeline_steps_id1564.png`, `reports/figures/grabcut_fallback_id179.png`
+- Bảng thống kê: `reports/tables/`
+- Kiểm tra lại đầu ra đầy đủ 11.787 ảnh:
+  ```powershell
+  python scripts/verify_features.py --recheck all --report reports/tables/verification_summary.json
+  ```

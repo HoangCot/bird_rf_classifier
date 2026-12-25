@@ -1,0 +1,12 @@
+split,status,count
+train,fallback_empty_mask,316
+train,fallback_full_frame,1
+train,grabcut_ok,9112
+test,fallback_empty_mask,77
+test,grabcut_ok,2281
+all,fallback_empty_mask,393
+all,fallback_full_frame,1
+all,grabcut_ok,11393
+all,fallback_total:fallback_full_frame,1
+all,fallback_total:fallback_empty_mask,393
+all,fallback_total:fallback_grabcut_error,0
