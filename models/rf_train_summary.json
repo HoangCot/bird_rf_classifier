@@ -5,18 +5,14 @@
   "cv_splits": 5,
   "search_mode": "randomized",
   "scoring": "macro_f1",
-  "require_ig_pca": false,
   "n_train_samples": 9429,
   "n_classes": 200,
   "feature_dimensions": {
     "input": 2316,
-    "after_ig": 1100,
-    "after_pca": 1100,
-    "pca_cumulative_variance": null
+    "selected_ig": 1100
   },
   "best_feature_config": {
-    "ig_k": 1100,
-    "pca_n_components": null
+    "ig_k": 1100
   },
   "best_rf_params": {
     "n_estimators": 500,
@@ -45,8 +41,8 @@
   },
   "artifacts": {
     "scaler": "E:\\vscode\\bird_rf_classifier\\models\\scaler.joblib",
-    "selector_pca": "E:\\vscode\\bird_rf_classifier\\models\\selector_pca.joblib",
     "rf_model": "E:\\vscode\\bird_rf_classifier\\models\\rf_model.joblib",
-    "cv_results_csv": "E:\\vscode\\bird_rf_classifier\\models\\rf_cv_results.csv"
+    "cv_results_csv": "E:\\vscode\\bird_rf_classifier\\models\\rf_cv_results.csv",
+    "selector": "E:\\vscode\\bird_rf_classifier\\models\\selector_pca.joblib"
   }
 }

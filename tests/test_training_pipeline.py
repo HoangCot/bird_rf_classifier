@@ -1,6 +1,6 @@
-"""Bộ kiểm thử cho phần chọn lọc đặc trưng (IG/PCA) và huấn luyện Random Forest của Sáng.
+"""Bộ kiểm thử cho phần chọn lọc đặc trưng (Information Gain) và huấn luyện Random Forest của Sáng.
 
-Chạy độc lập bằng dữ liệu giả lập (synthetic .npy) mà không cần đợi file thật từ Huân:
+Chạy độc lập bằng dữ liệu giả lập (synthetic .npy):
     python -m unittest tests/test_training_pipeline.py -v
 hoặc:
     pytest tests/test_training_pipeline.py -v
@@ -110,7 +110,6 @@ class TestFeatureSelectionAndTraining(unittest.TestCase):
             y_train=y_train,
             X_test=X_test,
             ig_k=600,
-            pca_n_components=0.95,
             random_state=42,
             n_jobs=1,
         )
@@ -121,15 +120,14 @@ class TestFeatureSelectionAndTraining(unittest.TestCase):
             rtol=1e-4,
             atol=1e-4,
         )
+        self.assertIsInstance(res["selector"], SelectKBest)
         self.assertEqual(res["n_features_in"], EXPECTED_FEATURE_DIM)
-        self.assertEqual(res["n_features_after_ig"], 600)
-        self.assertGreater(res["n_features_out"], 0)
-        self.assertLessEqual(res["n_features_out"], min(X_train.shape[0], 600))
+        self.assertEqual(res["n_features_out"], 600)
+        self.assertEqual(res["X_train_transformed"].shape, (X_train.shape[0], 600))
+        self.assertEqual(res["X_test_transformed"].shape, (X_test.shape[0], 600))
         self.assertEqual(res["X_train_transformed"].dtype, np.float32)
         self.assertEqual(res["X_test_transformed"].dtype, np.float32)
-        self.assertEqual(res["X_test_transformed"].shape[1], res["n_features_out"])
         self.assertEqual(res["ig_scores"].shape, (EXPECTED_FEATURE_DIM,))
-        self.assertGreaterEqual(res["cumulative_variance"], 0.95 - 1e-6)
         self.assertTrue(np.isfinite(res["X_train_transformed"]).all())
         self.assertTrue(np.isfinite(res["X_test_transformed"]).all())
 
@@ -168,7 +166,6 @@ class TestFeatureSelectionAndTraining(unittest.TestCase):
             X_train=X_train,
             y_train=y_train,
             ig_k=50,
-            pca_n_components=16,
             random_state=42,
             n_jobs=1,
         )
@@ -182,7 +179,7 @@ class TestFeatureSelectionAndTraining(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp_dir:
             tmp_models = Path(tmp_dir)
             scaler_p, selector_p = save_feature_artifacts(
-                fitted["scaler"], fitted["selector_pca"], models_dir=tmp_models
+                fitted["scaler"], fitted["selector"], models_dir=tmp_models
             )
             rf_p = save_rf_model(rf, models_dir=tmp_models)
 
@@ -194,17 +191,18 @@ class TestFeatureSelectionAndTraining(unittest.TestCase):
             loaded_scaler, loaded_selector = load_feature_artifacts(models_dir=tmp_models)
             loaded_rf = load_rf_model(models_dir=tmp_models)
             direct_selector = joblib.load(selector_p)
-            self.assertEqual(direct_selector.named_steps["ig"].scores_.shape, (100,))
+            self.assertIsInstance(direct_selector, SelectKBest)
+            self.assertEqual(direct_selector.scores_.shape, (100,))
 
-            # Kiểm tra gọi trực tiếp scaler.transform -> selector_pca.transform (hợp đồng Huy/Đăng)
+            # Kiểm tra gọi trực tiếp scaler.transform -> selector.transform (hợp đồng Huy/Đăng)
             direct_batch = direct_selector.transform(loaded_scaler.transform(X_train[:5]))
-            self.assertEqual(direct_batch.shape, (5, 16))
+            self.assertEqual(direct_batch.shape, (5, 50))
 
             # Kiểm tra suy luận 1 ảnh (vector 1D) và batch 5 ảnh (ma trận 2D)
             one_vec = transform_features(X_train[0], loaded_scaler, loaded_selector)
             batch_vec = transform_features(X_train[:5], loaded_scaler, loaded_selector)
-            self.assertEqual(one_vec.shape, (1, 16))
-            self.assertEqual(batch_vec.shape, (5, 16))
+            self.assertEqual(one_vec.shape, (1, 50))
+            self.assertEqual(batch_vec.shape, (5, 50))
 
             probs_one = loaded_rf.predict_proba(one_vec)
             probs_batch = loaded_rf.predict_proba(batch_vec)
@@ -254,7 +252,6 @@ class TestFeatureSelectionAndTraining(unittest.TestCase):
                 cv_splits=3,
                 search_mode="quick",
                 scoring="macro_f1",
-                require_ig_pca=True,
                 random_state=42,
                 n_jobs=1,
                 evaluate_test=True,
@@ -277,10 +274,11 @@ class TestFeatureSelectionAndTraining(unittest.TestCase):
 
             saved_summary = json.loads((models_dir / "rf_train_summary.json").read_text(encoding="utf-8"))
             self.assertEqual(saved_summary["n_classes"], 6)
-            self.assertIsNotNone(saved_summary["best_feature_config"]["ig_k"])
-            self.assertIsNotNone(saved_summary["best_feature_config"]["pca_n_components"])
             self.assertIsNotNone(saved_summary["test_sanity_metrics"])
-            self.assertGreaterEqual(saved_summary["test_sanity_metrics"]["top3_acc"], summary["test_sanity_metrics"]["top1_acc"])
+            self.assertGreaterEqual(
+                saved_summary["test_sanity_metrics"]["top3_acc"],
+                summary["test_sanity_metrics"]["top1_acc"],
+            )
 
             # Kiểm tra hàm tính metric độc lập (4 lớp: mẫu cuối sai Top-1 nhưng đúng Top-3)
             y_true_4 = np.array([0, 1, 2, 3])
