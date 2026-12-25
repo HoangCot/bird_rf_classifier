@@ -1,0 +1,395 @@
+split,image_id,class_id,class_name,status,rel_path
+train,129,2,Sooty Albatross,fallback_empty_mask,003.Sooty_Albatross/Sooty_Albatross_0044_1105.jpg
+train,179,3,Groove billed Ani,fallback_empty_mask,004.Groove_billed_Ani/Groove_Billed_Ani_0068_1538.jpg
+train,188,3,Groove billed Ani,fallback_empty_mask,004.Groove_billed_Ani/Groove_Billed_Ani_0090_1567.jpg
+train,272,4,Crested Auklet,fallback_full_frame,005.Crested_Auklet/Crested_Auklet_0071_785255.jpg
+train,314,5,Least Auklet,fallback_empty_mask,006.Least_Auklet/Least_Auklet_0046_795118.jpg
+train,568,10,Rusty Blackbird,fallback_empty_mask,011.Rusty_Blackbird/Rusty_Blackbird_0017_6755.jpg
+train,575,10,Rusty Blackbird,fallback_empty_mask,011.Rusty_Blackbird/Rusty_Blackbird_0102_6590.jpg
+train,589,10,Rusty Blackbird,fallback_empty_mask,011.Rusty_Blackbird/Rusty_Blackbird_0096_6846.jpg
+train,599,10,Rusty Blackbird,fallback_empty_mask,011.Rusty_Blackbird/Rusty_Blackbird_0093_6628.jpg
+train,602,10,Rusty Blackbird,fallback_empty_mask,011.Rusty_Blackbird/Rusty_Blackbird_0013_6902.jpg
+train,884,15,Painted Bunting,fallback_empty_mask,016.Painted_Bunting/Painted_Bunting_0036_16563.jpg
+train,974,17,Spotted Catbird,fallback_empty_mask,018.Spotted_Catbird/Spotted_Catbird_0006_796823.jpg
+train,986,17,Spotted Catbird,fallback_empty_mask,018.Spotted_Catbird/Spotted_Catbird_0010_19436.jpg
+train,1016,18,Gray Catbird,fallback_empty_mask,019.Gray_Catbird/Gray_Catbird_0102_20644.jpg
+train,1135,20,Eastern Towhee,fallback_empty_mask,021.Eastern_Towhee/Eastern_Towhee_0064_22649.jpg
+train,1168,20,Eastern Towhee,fallback_empty_mask,021.Eastern_Towhee/Eastern_Towhee_0049_22357.jpg
+train,1174,20,Eastern Towhee,fallback_empty_mask,021.Eastern_Towhee/Eastern_Towhee_0062_22418.jpg
+train,1182,21,Chuck will Widow,fallback_empty_mask,022.Chuck_will_Widow/Chuck_Will_Widow_0011_796954.jpg
+train,1183,21,Chuck will Widow,fallback_empty_mask,022.Chuck_will_Widow/Chuck_Will_Widow_0009_796955.jpg
+train,1186,21,Chuck will Widow,fallback_empty_mask,022.Chuck_will_Widow/Chuck_Will_Widow_0007_796958.jpg
+train,1188,21,Chuck will Widow,fallback_empty_mask,022.Chuck_will_Widow/Chuck_Will_Widow_0017_796960.jpg
+train,1196,21,Chuck will Widow,fallback_empty_mask,022.Chuck_will_Widow/Chuck_Will_Widow_0008_796968.jpg
+train,1210,21,Chuck will Widow,fallback_empty_mask,022.Chuck_will_Widow/Chuck_Will_Widow_0059_796982.jpg
+train,1214,21,Chuck will Widow,fallback_empty_mask,022.Chuck_will_Widow/Chuck_Will_Widow_0006_796986.jpg
+train,1230,21,Chuck will Widow,fallback_empty_mask,022.Chuck_will_Widow/Chuck_Will_Widow_0029_22751.jpg
+train,1370,24,Pelagic Cormorant,fallback_empty_mask,025.Pelagic_Cormorant/Pelagic_Cormorant_0055_23415.jpg
+train,1476,26,Shiny Cowbird,fallback_empty_mask,027.Shiny_Cowbird/Shiny_Cowbird_0086_24386.jpg
+train,1523,27,Brown Creeper,fallback_empty_mask,028.Brown_Creeper/Brown_Creeper_0042_24578.jpg
+train,1526,27,Brown Creeper,fallback_empty_mask,028.Brown_Creeper/Brown_Creeper_0111_24590.jpg
+train,1527,27,Brown Creeper,fallback_empty_mask,028.Brown_Creeper/Brown_Creeper_0061_24601.jpg
+train,1536,27,Brown Creeper,fallback_empty_mask,028.Brown_Creeper/Brown_Creeper_0104_24698.jpg
+train,1543,27,Brown Creeper,fallback_empty_mask,028.Brown_Creeper/Brown_Creeper_0002_24838.jpg
+train,1544,27,Brown Creeper,fallback_empty_mask,028.Brown_Creeper/Brown_Creeper_0064_24840.jpg
+train,1547,27,Brown Creeper,fallback_empty_mask,028.Brown_Creeper/Brown_Creeper_0110_24866.jpg
+train,1552,27,Brown Creeper,fallback_empty_mask,028.Brown_Creeper/Brown_Creeper_0058_24933.jpg
+train,1554,27,Brown Creeper,fallback_empty_mask,028.Brown_Creeper/Brown_Creeper_0023_24940.jpg
+train,1557,27,Brown Creeper,fallback_empty_mask,028.Brown_Creeper/Brown_Creeper_0120_24955.jpg
+train,1563,27,Brown Creeper,fallback_empty_mask,028.Brown_Creeper/Brown_Creeper_0046_24463.jpg
+train,1568,27,Brown Creeper,fallback_empty_mask,028.Brown_Creeper/Brown_Creeper_0101_24987.jpg
+train,1749,30,Black billed Cuckoo,fallback_empty_mask,031.Black_billed_Cuckoo/Black_Billed_Cuckoo_0057_795323.jpg
+train,1779,31,Mangrove Cuckoo,fallback_empty_mask,032.Mangrove_Cuckoo/Mangrove_Cuckoo_0048_26351.jpg
+train,1780,31,Mangrove Cuckoo,fallback_empty_mask,032.Mangrove_Cuckoo/Mangrove_Cuckoo_0010_26399.jpg
+train,1788,31,Mangrove Cuckoo,fallback_empty_mask,032.Mangrove_Cuckoo/Mangrove_Cuckoo_0030_26350.jpg
+train,1792,31,Mangrove Cuckoo,fallback_empty_mask,032.Mangrove_Cuckoo/Mangrove_Cuckoo_0050_794594.jpg
+train,1802,31,Mangrove Cuckoo,fallback_empty_mask,032.Mangrove_Cuckoo/Mangrove_Cuckoo_0016_794607.jpg
+train,1813,31,Mangrove Cuckoo,fallback_empty_mask,032.Mangrove_Cuckoo/Mangrove_Cuckoo_0019_794621.jpg
+train,1816,32,Yellow billed Cuckoo,fallback_empty_mask,033.Yellow_billed_Cuckoo/Yellow_Billed_Cuckoo_0023_26637.jpg
+train,1825,32,Yellow billed Cuckoo,fallback_empty_mask,033.Yellow_billed_Cuckoo/Yellow_Billed_Cuckoo_0036_26682.jpg
+train,1839,32,Yellow billed Cuckoo,fallback_empty_mask,033.Yellow_billed_Cuckoo/Yellow_Billed_Cuckoo_0002_26715.jpg
+train,1844,32,Yellow billed Cuckoo,fallback_empty_mask,033.Yellow_billed_Cuckoo/Yellow_Billed_Cuckoo_0073_26744.jpg
+train,1860,32,Yellow billed Cuckoo,fallback_empty_mask,033.Yellow_billed_Cuckoo/Yellow_Billed_Cuckoo_0121_26807.jpg
+train,1862,32,Yellow billed Cuckoo,fallback_empty_mask,033.Yellow_billed_Cuckoo/Yellow_Billed_Cuckoo_0104_26814.jpg
+train,1871,32,Yellow billed Cuckoo,fallback_empty_mask,033.Yellow_billed_Cuckoo/Yellow_Billed_Cuckoo_0029_26865.jpg
+train,1873,32,Yellow billed Cuckoo,fallback_empty_mask,033.Yellow_billed_Cuckoo/Yellow_Billed_Cuckoo_0067_26878.jpg
+train,1882,33,Gray crowned Rosy Finch,fallback_empty_mask,034.Gray_crowned_Rosy_Finch/Gray_Crowned_Rosy_Finch_0019_27192.jpg
+train,1915,33,Gray crowned Rosy Finch,fallback_empty_mask,034.Gray_crowned_Rosy_Finch/Gray_Crowned_Rosy_Finch_0064_27007.jpg
+train,1916,33,Gray crowned Rosy Finch,fallback_empty_mask,034.Gray_crowned_Rosy_Finch/Gray_Crowned_Rosy_Finch_0072_26993.jpg
+train,1918,33,Gray crowned Rosy Finch,fallback_empty_mask,034.Gray_crowned_Rosy_Finch/Gray_Crowned_Rosy_Finch_0052_27032.jpg
+train,2008,35,Northern Flicker,fallback_empty_mask,036.Northern_Flicker/Northern_Flicker_0084_28318.jpg
+train,2016,35,Northern Flicker,fallback_empty_mask,036.Northern_Flicker/Northern_Flicker_0104_28371.jpg
+train,2021,35,Northern Flicker,fallback_empty_mask,036.Northern_Flicker/Northern_Flicker_0046_28391.jpg
+train,2031,35,Northern Flicker,fallback_empty_mask,036.Northern_Flicker/Northern_Flicker_0131_28962.jpg
+train,2136,37,Great Crested Flycatcher,fallback_empty_mask,038.Great_Crested_Flycatcher/Great_Crested_Flycatcher_0067_29384.jpg
+train,2202,38,Least Flycatcher,fallback_empty_mask,039.Least_Flycatcher/Least_Flycatcher_0076_30117.jpg
+train,2204,38,Least Flycatcher,fallback_empty_mask,039.Least_Flycatcher/Least_Flycatcher_0087_30123.jpg
+train,2325,40,Scissor tailed Flycatcher,fallback_empty_mask,041.Scissor_tailed_Flycatcher/Scissor_Tailed_Flycatcher_0110_42136.jpg
+train,3043,52,Western Grebe,fallback_empty_mask,053.Western_Grebe/Western_Grebe_0056_36216.jpg
+train,3230,55,Pine Grosbeak,fallback_empty_mask,056.Pine_Grosbeak/Pine_Grosbeak_0052_38804.jpg
+train,3237,55,Pine Grosbeak,fallback_empty_mask,056.Pine_Grosbeak/Pine_Grosbeak_0115_38330.jpg
+train,3405,58,California Gull,fallback_empty_mask,059.California_Gull/California_Gull_0012_41272.jpg
+train,3426,58,California Gull,fallback_empty_mask,059.California_Gull/California_Gull_0031_41469.jpg
+train,3428,59,Glaucous winged Gull,fallback_empty_mask,060.Glaucous_winged_Gull/Glaucous_Winged_Gull_0136_45059.jpg
+train,3485,59,Glaucous winged Gull,fallback_empty_mask,060.Glaucous_winged_Gull/Glaucous_Winged_Gull_0082_44528.jpg
+train,3530,60,Heermann Gull,fallback_empty_mask,061.Heermann_Gull/Heermann_Gull_0046_45888.jpg
+train,3677,63,Ring billed Gull,fallback_empty_mask,064.Ring_billed_Gull/Ring_Billed_Gull_0044_50239.jpg
+train,3935,67,Ruby throated Hummingbird,fallback_empty_mask,068.Ruby_throated_Hummingbird/Ruby_Throated_Hummingbird_0076_57649.jpg
+train,3955,67,Ruby throated Hummingbird,fallback_empty_mask,068.Ruby_throated_Hummingbird/Ruby_Throated_Hummingbird_0107_57339.jpg
+train,4408,75,Dark eyed Junco,fallback_empty_mask,076.Dark_eyed_Junco/Dark_Eyed_Junco_0078_66866.jpg
+train,4411,75,Dark eyed Junco,fallback_empty_mask,076.Dark_eyed_Junco/Dark_Eyed_Junco_0102_67402.jpg
+train,4420,75,Dark eyed Junco,fallback_empty_mask,076.Dark_eyed_Junco/Dark_Eyed_Junco_0086_66437.jpg
+train,4431,75,Dark eyed Junco,fallback_empty_mask,076.Dark_eyed_Junco/Dark_Eyed_Junco_0111_66488.jpg
+train,4742,81,Ringed Kingfisher,fallback_empty_mask,082.Ringed_Kingfisher/Ringed_Kingfisher_0051_72997.jpg
+train,5029,86,Mallard,fallback_empty_mask,087.Mallard/Mallard_0130_76836_rgb.jpg
+train,5273,90,Mockingbird,fallback_empty_mask,091.Mockingbird/Mockingbird_0095_81177.jpg
+train,5275,90,Mockingbird,fallback_empty_mask,091.Mockingbird/Mockingbird_0018_81183.jpg
+train,5279,90,Mockingbird,fallback_empty_mask,091.Mockingbird/Mockingbird_0050_80184.jpg
+train,5317,90,Mockingbird,fallback_empty_mask,091.Mockingbird/Mockingbird_0089_80601.jpg
+train,5453,93,White breasted Nuthatch,fallback_empty_mask,094.White_breasted_Nuthatch/White_Breasted_Nuthatch_0086_86553.jpg
+train,5797,98,Ovenbird,fallback_empty_mask,099.Ovenbird/Ovenbird_0126_92602.jpg
+train,6071,103,American Pipit,fallback_empty_mask,104.American_Pipit/American_Pipit_0109_99710.jpg
+train,6076,103,American Pipit,fallback_empty_mask,104.American_Pipit/American_Pipit_0046_100240.jpg
+train,6078,103,American Pipit,fallback_empty_mask,104.American_Pipit/American_Pipit_0090_99651.jpg
+train,6083,103,American Pipit,fallback_empty_mask,104.American_Pipit/American_Pipit_0116_100015.jpg
+train,6112,104,Whip poor Will,fallback_empty_mask,105.Whip_poor_Will/Whip_Poor_Will_0019_796433.jpg
+train,6113,104,Whip poor Will,fallback_empty_mask,105.Whip_poor_Will/Whip_Poor_Will_0025_796434.jpg
+train,6388,109,Geococcyx,fallback_empty_mask,110.Geococcyx/Geococcyx_0107_104534.jpg
+train,6389,109,Geococcyx,fallback_empty_mask,110.Geococcyx/Geococcyx_0067_104537.jpg
+train,6399,109,Geococcyx,fallback_empty_mask,110.Geococcyx/Geococcyx_0124_104141.jpg
+train,6400,109,Geococcyx,fallback_empty_mask,110.Geococcyx/Geococcyx_0056_104142.jpg
+train,6402,109,Geococcyx,fallback_empty_mask,110.Geococcyx/Geococcyx_0068_104149.jpg
+train,6420,109,Geococcyx,fallback_empty_mask,110.Geococcyx/Geococcyx_0062_104743.jpg
+train,6423,109,Geococcyx,fallback_empty_mask,110.Geococcyx/Geococcyx_0086_104755.jpg
+train,6425,109,Geococcyx,fallback_empty_mask,110.Geococcyx/Geococcyx_0063_104250.jpg
+train,6430,109,Geococcyx,fallback_empty_mask,110.Geococcyx/Geococcyx_0139_104277.jpg
+train,6433,109,Geococcyx,fallback_empty_mask,110.Geococcyx/Geococcyx_0065_104806.jpg
+train,6440,109,Geococcyx,fallback_empty_mask,110.Geococcyx/Geococcyx_0096_104369.jpg
+train,6441,109,Geococcyx,fallback_empty_mask,110.Geococcyx/Geococcyx_0009_104372.jpg
+train,6442,109,Geococcyx,fallback_empty_mask,110.Geococcyx/Geococcyx_0011_104779.jpg
+train,6574,112,Baird Sparrow,fallback_empty_mask,113.Baird_Sparrow/Baird_Sparrow_0028_794557.jpg
+train,6606,112,Baird Sparrow,fallback_empty_mask,113.Baird_Sparrow/Baird_Sparrow_0039_794591.jpg
+train,6612,112,Baird Sparrow,fallback_empty_mask,113.Baird_Sparrow/Baird_Sparrow_0049_787324.jpg
+train,6618,113,Black throated Sparrow,fallback_empty_mask,114.Black_throated_Sparrow/Black_Throated_Sparrow_0054_107026.jpg
+train,6625,113,Black throated Sparrow,fallback_empty_mask,114.Black_throated_Sparrow/Black_Throated_Sparrow_0059_107060.jpg
+train,6630,113,Black throated Sparrow,fallback_empty_mask,114.Black_throated_Sparrow/Black_Throated_Sparrow_0094_107085.jpg
+train,6640,113,Black throated Sparrow,fallback_empty_mask,114.Black_throated_Sparrow/Black_Throated_Sparrow_0053_107282.jpg
+train,6643,113,Black throated Sparrow,fallback_empty_mask,114.Black_throated_Sparrow/Black_Throated_Sparrow_0005_107150.jpg
+train,6655,113,Black throated Sparrow,fallback_empty_mask,114.Black_throated_Sparrow/Black_Throated_Sparrow_0049_106958.jpg
+train,6657,113,Black throated Sparrow,fallback_empty_mask,114.Black_throated_Sparrow/Black_Throated_Sparrow_0051_107217.jpg
+train,6668,113,Black throated Sparrow,fallback_empty_mask,114.Black_throated_Sparrow/Black_Throated_Sparrow_0078_107298.jpg
+train,6669,113,Black throated Sparrow,fallback_empty_mask,114.Black_throated_Sparrow/Black_Throated_Sparrow_0072_107255.jpg
+train,6716,114,Brewer Sparrow,fallback_empty_mask,115.Brewer_Sparrow/Brewer_Sparrow_0062_107456.jpg
+train,6718,114,Brewer Sparrow,fallback_empty_mask,115.Brewer_Sparrow/Brewer_Sparrow_0003_107459.jpg
+train,6721,114,Brewer Sparrow,fallback_empty_mask,115.Brewer_Sparrow/Brewer_Sparrow_0028_107467.jpg
+train,6727,114,Brewer Sparrow,fallback_empty_mask,115.Brewer_Sparrow/Brewer_Sparrow_0004_107496.jpg
+train,6734,115,Chipping Sparrow,fallback_empty_mask,116.Chipping_Sparrow/Chipping_Sparrow_0066_109187.jpg
+train,6748,115,Chipping Sparrow,fallback_empty_mask,116.Chipping_Sparrow/Chipping_Sparrow_0006_107849.jpg
+train,6774,115,Chipping Sparrow,fallback_empty_mask,116.Chipping_Sparrow/Chipping_Sparrow_0038_109234.jpg
+train,6780,115,Chipping Sparrow,fallback_empty_mask,116.Chipping_Sparrow/Chipping_Sparrow_0043_109509.jpg
+train,6782,115,Chipping Sparrow,fallback_empty_mask,116.Chipping_Sparrow/Chipping_Sparrow_0053_109774.jpg
+train,6784,115,Chipping Sparrow,fallback_empty_mask,116.Chipping_Sparrow/Chipping_Sparrow_0086_109022.jpg
+train,6794,116,Clay colored Sparrow,fallback_empty_mask,117.Clay_colored_Sparrow/Clay_Colored_Sparrow_0002_110606.jpg
+train,6801,116,Clay colored Sparrow,fallback_empty_mask,117.Clay_colored_Sparrow/Clay_Colored_Sparrow_0042_797243.jpg
+train,6808,116,Clay colored Sparrow,fallback_empty_mask,117.Clay_colored_Sparrow/Clay_Colored_Sparrow_0034_797252.jpg
+train,6826,116,Clay colored Sparrow,fallback_empty_mask,117.Clay_colored_Sparrow/Clay_Colored_Sparrow_0040_110717.jpg
+train,6829,116,Clay colored Sparrow,fallback_empty_mask,117.Clay_colored_Sparrow/Clay_Colored_Sparrow_0041_110726.jpg
+train,6831,116,Clay colored Sparrow,fallback_empty_mask,117.Clay_colored_Sparrow/Clay_Colored_Sparrow_0083_110734.jpg
+train,6835,116,Clay colored Sparrow,fallback_empty_mask,117.Clay_colored_Sparrow/Clay_Colored_Sparrow_0091_110768.jpg
+train,6846,116,Clay colored Sparrow,fallback_empty_mask,117.Clay_colored_Sparrow/Clay_Colored_Sparrow_0107_110825.jpg
+train,6899,117,House Sparrow,fallback_empty_mask,118.House_Sparrow/House_Sparrow_0128_110971.jpg
+train,6930,118,Field Sparrow,fallback_empty_mask,119.Field_Sparrow/Field_Sparrow_0091_113486.jpg
+train,6932,118,Field Sparrow,fallback_empty_mask,119.Field_Sparrow/Field_Sparrow_0129_113748.jpg
+train,6969,118,Field Sparrow,fallback_empty_mask,119.Field_Sparrow/Field_Sparrow_0107_113659.jpg
+train,7005,119,Fox Sparrow,fallback_empty_mask,120.Fox_Sparrow/Fox_Sparrow_0125_114557.jpg
+train,7011,119,Fox Sparrow,fallback_empty_mask,120.Fox_Sparrow/Fox_Sparrow_0123_114488.jpg
+train,7017,119,Fox Sparrow,fallback_empty_mask,120.Fox_Sparrow/Fox_Sparrow_0111_114527.jpg
+train,7021,119,Fox Sparrow,fallback_empty_mask,120.Fox_Sparrow/Fox_Sparrow_0025_114555.jpg
+train,7029,119,Fox Sparrow,fallback_empty_mask,120.Fox_Sparrow/Fox_Sparrow_0124_114662.jpg
+train,7037,120,Grasshopper Sparrow,fallback_empty_mask,121.Grasshopper_Sparrow/Grasshopper_Sparrow_0109_115750.jpg
+train,7068,120,Grasshopper Sparrow,fallback_empty_mask,121.Grasshopper_Sparrow/Grasshopper_Sparrow_0016_115695.jpg
+train,7092,121,Harris Sparrow,fallback_empty_mask,122.Harris_Sparrow/Harris_Sparrow_0087_116490.jpg
+train,7094,121,Harris Sparrow,fallback_empty_mask,122.Harris_Sparrow/Harris_Sparrow_0014_116494.jpg
+train,7097,121,Harris Sparrow,fallback_empty_mask,122.Harris_Sparrow/Harris_Sparrow_0055_116512.jpg
+train,7106,121,Harris Sparrow,fallback_empty_mask,122.Harris_Sparrow/Harris_Sparrow_0074_116539.jpg
+train,7111,121,Harris Sparrow,fallback_empty_mask,122.Harris_Sparrow/Harris_Sparrow_0081_116574.jpg
+train,7113,121,Harris Sparrow,fallback_empty_mask,122.Harris_Sparrow/Harris_Sparrow_0073_116577.jpg
+train,7123,121,Harris Sparrow,fallback_empty_mask,122.Harris_Sparrow/Harris_Sparrow_0023_116363.jpg
+train,7125,121,Harris Sparrow,fallback_empty_mask,122.Harris_Sparrow/Harris_Sparrow_0050_116369.jpg
+train,7130,121,Harris Sparrow,fallback_empty_mask,122.Harris_Sparrow/Harris_Sparrow_0033_116380.jpg
+train,7147,121,Harris Sparrow,fallback_empty_mask,122.Harris_Sparrow/Harris_Sparrow_0088_116445.jpg
+train,7149,121,Harris Sparrow,fallback_empty_mask,122.Harris_Sparrow/Harris_Sparrow_0071_116476.jpg
+train,7186,122,Henslow Sparrow,fallback_empty_mask,123.Henslow_Sparrow/Henslow_Sparrow_0106_796580.jpg
+train,7226,123,Le Conte Sparrow,fallback_empty_mask,124.Le_Conte_Sparrow/Le_Conte_Sparrow_0086_795170.jpg
+train,7232,123,Le Conte Sparrow,fallback_empty_mask,124.Le_Conte_Sparrow/Le_Conte_Sparrow_0099_795182.jpg
+train,7233,123,Le Conte Sparrow,fallback_empty_mask,124.Le_Conte_Sparrow/Le_Conte_Sparrow_0097_795183.jpg
+train,7260,123,Le Conte Sparrow,fallback_empty_mask,124.Le_Conte_Sparrow/Le_Conte_Sparrow_0021_117105.jpg
+train,7267,123,Le Conte Sparrow,fallback_empty_mask,124.Le_Conte_Sparrow/Le_Conte_Sparrow_0022_117039.jpg
+train,7296,124,Lincoln Sparrow,fallback_empty_mask,125.Lincoln_Sparrow/Lincoln_Sparrow_0109_117940.jpg
+train,7310,124,Lincoln Sparrow,fallback_empty_mask,125.Lincoln_Sparrow/Lincoln_Sparrow_0089_117527.jpg
+train,7314,124,Lincoln Sparrow,fallback_empty_mask,125.Lincoln_Sparrow/Lincoln_Sparrow_0045_117547.jpg
+train,7315,124,Lincoln Sparrow,fallback_empty_mask,125.Lincoln_Sparrow/Lincoln_Sparrow_0074_117584.jpg
+train,7316,124,Lincoln Sparrow,fallback_empty_mask,125.Lincoln_Sparrow/Lincoln_Sparrow_0064_117602.jpg
+train,7319,124,Lincoln Sparrow,fallback_empty_mask,125.Lincoln_Sparrow/Lincoln_Sparrow_0041_117636.jpg
+train,7323,124,Lincoln Sparrow,fallback_empty_mask,125.Lincoln_Sparrow/Lincoln_Sparrow_0115_117216.jpg
+train,7327,124,Lincoln Sparrow,fallback_empty_mask,125.Lincoln_Sparrow/Lincoln_Sparrow_0022_117759.jpg
+train,7330,125,Nelson Sharp tailed Sparrow,fallback_empty_mask,126.Nelson_Sharp_tailed_Sparrow/Nelson_Sharp_Tailed_Sparrow_0044_796932.jpg
+train,7341,125,Nelson Sharp tailed Sparrow,fallback_empty_mask,126.Nelson_Sharp_tailed_Sparrow/Nelson_Sharp_Tailed_Sparrow_0057_796949.jpg
+train,7358,125,Nelson Sharp tailed Sparrow,fallback_empty_mask,126.Nelson_Sharp_tailed_Sparrow/Nelson_Sharp_Tailed_Sparrow_0052_796903.jpg
+train,7371,125,Nelson Sharp tailed Sparrow,fallback_empty_mask,126.Nelson_Sharp_tailed_Sparrow/Nelson_Sharp_Tailed_Sparrow_0014_796906.jpg
+train,7427,126,Savannah Sparrow,fallback_empty_mask,127.Savannah_Sparrow/Savannah_Sparrow_0052_118583.jpg
+train,7435,126,Savannah Sparrow,fallback_empty_mask,127.Savannah_Sparrow/Savannah_Sparrow_0107_119671.jpg
+train,7443,126,Savannah Sparrow,fallback_empty_mask,127.Savannah_Sparrow/Savannah_Sparrow_0076_120267.jpg
+train,7478,127,Seaside Sparrow,fallback_empty_mask,128.Seaside_Sparrow/Seaside_Sparrow_0063_120707.jpg
+train,7479,127,Seaside Sparrow,fallback_empty_mask,128.Seaside_Sparrow/Seaside_Sparrow_0056_120710.jpg
+train,7495,127,Seaside Sparrow,fallback_empty_mask,128.Seaside_Sparrow/Seaside_Sparrow_0036_120785.jpg
+train,7500,127,Seaside Sparrow,fallback_empty_mask,128.Seaside_Sparrow/Seaside_Sparrow_0069_120700.jpg
+train,7509,128,Song Sparrow,fallback_empty_mask,129.Song_Sparrow/Song_Sparrow_0118_121905.jpg
+train,7538,128,Song Sparrow,fallback_empty_mask,129.Song_Sparrow/Song_Sparrow_0130_121583.jpg
+train,7550,128,Song Sparrow,fallback_empty_mask,129.Song_Sparrow/Song_Sparrow_0015_122081.jpg
+train,7554,128,Song Sparrow,fallback_empty_mask,129.Song_Sparrow/Song_Sparrow_0077_121196.jpg
+train,7605,129,Tree Sparrow,fallback_empty_mask,130.Tree_Sparrow/Tree_Sparrow_0086_123751.jpg
+train,7643,130,Vesper Sparrow,fallback_empty_mask,131.Vesper_Sparrow/Vesper_Sparrow_0029_125498.jpg
+train,7659,130,Vesper Sparrow,fallback_empty_mask,131.Vesper_Sparrow/Vesper_Sparrow_0051_125587.jpg
+train,7666,130,Vesper Sparrow,fallback_empty_mask,131.Vesper_Sparrow/Vesper_Sparrow_0080_125606.jpg
+train,7669,130,Vesper Sparrow,fallback_empty_mask,131.Vesper_Sparrow/Vesper_Sparrow_0016_125615.jpg
+train,7674,130,Vesper Sparrow,fallback_empty_mask,131.Vesper_Sparrow/Vesper_Sparrow_0045_125643.jpg
+train,7683,130,Vesper Sparrow,fallback_empty_mask,131.Vesper_Sparrow/Vesper_Sparrow_0003_125427.jpg
+train,7685,130,Vesper Sparrow,fallback_empty_mask,131.Vesper_Sparrow/Vesper_Sparrow_0090_125690.jpg
+train,7731,131,White crowned Sparrow,fallback_empty_mask,132.White_crowned_Sparrow/White_Crowned_Sparrow_0129_127860.jpg
+train,7744,131,White crowned Sparrow,fallback_empty_mask,132.White_crowned_Sparrow/White_Crowned_Sparrow_0124_128082.jpg
+train,7746,131,White crowned Sparrow,fallback_empty_mask,132.White_crowned_Sparrow/White_Crowned_Sparrow_0031_126457.jpg
+train,7752,132,White throated Sparrow,fallback_empty_mask,133.White_throated_Sparrow/White_Throated_Sparrow_0002_129057.jpg
+train,7754,132,White throated Sparrow,fallback_empty_mask,133.White_throated_Sparrow/White_Throated_Sparrow_0030_129076.jpg
+train,7760,132,White throated Sparrow,fallback_empty_mask,133.White_throated_Sparrow/White_Throated_Sparrow_0028_129118.jpg
+train,7769,132,White throated Sparrow,fallback_empty_mask,133.White_throated_Sparrow/White_Throated_Sparrow_0072_129203.jpg
+train,7792,132,White throated Sparrow,fallback_empty_mask,133.White_throated_Sparrow/White_Throated_Sparrow_0071_128915.jpg
+train,7804,132,White throated Sparrow,fallback_empty_mask,133.White_throated_Sparrow/White_Throated_Sparrow_0123_129009.jpg
+train,7899,134,Bank Swallow,fallback_empty_mask,135.Bank_Swallow/Bank_Swallow_0044_129687.jpg
+train,7901,134,Bank Swallow,fallback_empty_mask,135.Bank_Swallow/Bank_Swallow_0012_129518.jpg
+train,8618,146,Least Tern,fallback_empty_mask,147.Least_Tern/Least_Tern_0132_154149.jpg
+train,8650,147,Green tailed Towhee,fallback_empty_mask,148.Green_tailed_Towhee/Green_Tailed_Towhee_0022_154892.jpg
+train,8654,147,Green tailed Towhee,fallback_empty_mask,148.Green_tailed_Towhee/Green_Tailed_Towhee_0021_797404.jpg
+train,8655,147,Green tailed Towhee,fallback_empty_mask,148.Green_tailed_Towhee/Green_Tailed_Towhee_0044_154934.jpg
+train,8659,147,Green tailed Towhee,fallback_empty_mask,148.Green_tailed_Towhee/Green_Tailed_Towhee_0004_154951.jpg
+train,8677,147,Green tailed Towhee,fallback_empty_mask,148.Green_tailed_Towhee/Green_Tailed_Towhee_0018_154825.jpg
+train,8684,147,Green tailed Towhee,fallback_empty_mask,148.Green_tailed_Towhee/Green_Tailed_Towhee_0104_797403.jpg
+train,8687,147,Green tailed Towhee,fallback_empty_mask,148.Green_tailed_Towhee/Green_Tailed_Towhee_0011_797410.jpg
+train,8693,147,Green tailed Towhee,fallback_empty_mask,148.Green_tailed_Towhee/Green_Tailed_Towhee_0102_797420.jpg
+train,8700,147,Green tailed Towhee,fallback_empty_mask,148.Green_tailed_Towhee/Green_Tailed_Towhee_0090_797434.jpg
+train,8718,148,Brown Thrasher,fallback_empty_mask,149.Brown_Thrasher/Brown_Thrasher_0105_155187.jpg
+train,8720,148,Brown Thrasher,fallback_empty_mask,149.Brown_Thrasher/Brown_Thrasher_0127_155193.jpg
+train,8725,148,Brown Thrasher,fallback_empty_mask,149.Brown_Thrasher/Brown_Thrasher_0009_155221.jpg
+train,8736,148,Brown Thrasher,fallback_empty_mask,149.Brown_Thrasher/Brown_Thrasher_0074_155339.jpg
+train,8741,148,Brown Thrasher,fallback_empty_mask,149.Brown_Thrasher/Brown_Thrasher_0135_155366.jpg
+train,8767,149,Sage Thrasher,fallback_empty_mask,150.Sage_Thrasher/Sage_Thrasher_0018_796443.jpg
+train,8779,149,Sage Thrasher,fallback_empty_mask,150.Sage_Thrasher/Sage_Thrasher_0003_155479.jpg
+train,8789,149,Sage Thrasher,fallback_empty_mask,150.Sage_Thrasher/Sage_Thrasher_0081_155724.jpg
+train,8813,149,Sage Thrasher,fallback_empty_mask,150.Sage_Thrasher/Sage_Thrasher_0043_155574.jpg
+train,8815,149,Sage Thrasher,fallback_empty_mask,150.Sage_Thrasher/Sage_Thrasher_0052_155605.jpg
+train,8819,149,Sage Thrasher,fallback_empty_mask,150.Sage_Thrasher/Sage_Thrasher_0106_155618.jpg
+train,8825,150,Black capped Vireo,fallback_empty_mask,151.Black_capped_Vireo/Black_Capped_Vireo_0031_797446.jpg
+train,8847,150,Black capped Vireo,fallback_empty_mask,151.Black_capped_Vireo/Black_Capped_Vireo_0035_797471.jpg
+train,8868,150,Black capped Vireo,fallback_empty_mask,151.Black_capped_Vireo/Black_Capped_Vireo_0030_155861.jpg
+train,8876,151,Blue headed Vireo,fallback_empty_mask,152.Blue_headed_Vireo/Blue_Headed_Vireo_0012_156434.jpg
+train,8905,151,Blue headed Vireo,fallback_empty_mask,152.Blue_headed_Vireo/Blue_Headed_Vireo_0027_155999.jpg
+train,8952,152,Philadelphia Vireo,fallback_empty_mask,153.Philadelphia_Vireo/Philadelphia_Vireo_0083_794761.jpg
+train,9053,154,Warbling Vireo,fallback_empty_mask,155.Warbling_Vireo/Warbling_Vireo_0009_158721.jpg
+train,9115,155,White eyed Vireo,fallback_empty_mask,156.White_eyed_Vireo/White_Eyed_Vireo_0136_156418.jpg
+train,9147,155,White eyed Vireo,fallback_empty_mask,156.White_eyed_Vireo/White_Eyed_Vireo_0116_159028.jpg
+train,9166,155,White eyed Vireo,fallback_empty_mask,156.White_eyed_Vireo/White_Eyed_Vireo_0002_159180.jpg
+train,9236,157,Bay breasted Warbler,fallback_empty_mask,158.Bay_breasted_Warbler/Bay_Breasted_Warbler_0093_159764.jpg
+train,9548,162,Cape May Warbler,fallback_empty_mask,163.Cape_May_Warbler/Cape_May_Warbler_0129_163157.jpg
+train,9563,162,Cape May Warbler,fallback_empty_mask,163.Cape_May_Warbler/Cape_May_Warbler_0032_162659.jpg
+train,9632,163,Cerulean Warbler,fallback_empty_mask,164.Cerulean_Warbler/Cerulean_Warbler_0020_163353.jpg
+train,9669,164,Chestnut sided Warbler,fallback_empty_mask,165.Chestnut_sided_Warbler/Chestnut_Sided_Warbler_0090_163629.jpg
+train,9709,164,Chestnut sided Warbler,fallback_empty_mask,165.Chestnut_sided_Warbler/Chestnut_Sided_Warbler_0066_164078.jpg
+train,9965,169,Mourning Warbler,fallback_empty_mask,170.Mourning_Warbler/Mourning_Warbler_0073_166524.jpg
+train,10084,171,Nashville Warbler,fallback_empty_mask,172.Nashville_Warbler/Nashville_Warbler_0041_167534.jpg
+train,10119,171,Nashville Warbler,fallback_empty_mask,172.Nashville_Warbler/Nashville_Warbler_0060_167347.jpg
+train,10132,172,Orange crowned Warbler,fallback_empty_mask,173.Orange_crowned_Warbler/Orange_Crowned_Warbler_0080_167960.jpg
+train,10152,172,Orange crowned Warbler,fallback_empty_mask,173.Orange_crowned_Warbler/Orange_Crowned_Warbler_0055_168600.jpg
+train,10189,173,Palm Warbler,fallback_empty_mask,174.Palm_Warbler/Palm_Warbler_0093_170499.jpg
+train,10193,173,Palm Warbler,fallback_empty_mask,174.Palm_Warbler/Palm_Warbler_0110_169490.jpg
+train,10200,173,Palm Warbler,fallback_empty_mask,174.Palm_Warbler/Palm_Warbler_0118_170081.jpg
+train,10208,173,Palm Warbler,fallback_empty_mask,174.Palm_Warbler/Palm_Warbler_0028_169670.jpg
+train,10234,173,Palm Warbler,fallback_empty_mask,174.Palm_Warbler/Palm_Warbler_0047_169354.jpg
+train,10346,175,Prairie Warbler,fallback_empty_mask,176.Prairie_Warbler/Prairie_Warbler_0106_173071.jpg
+train,10428,177,Swainson Warbler,fallback_empty_mask,178.Swainson_Warbler/Swainson_Warbler_0049_794880.jpg
+train,10432,177,Swainson Warbler,fallback_empty_mask,178.Swainson_Warbler/Swainson_Warbler_0010_174724.jpg
+train,10440,177,Swainson Warbler,fallback_empty_mask,178.Swainson_Warbler/Swainson_Warbler_0041_794893.jpg
+train,10460,177,Swainson Warbler,fallback_empty_mask,178.Swainson_Warbler/Swainson_Warbler_0054_174689.jpg
+train,10474,177,Swainson Warbler,fallback_empty_mask,178.Swainson_Warbler/Swainson_Warbler_0022_794868.jpg
+train,10526,178,Tennessee Warbler,fallback_empty_mask,179.Tennessee_Warbler/Tennessee_Warbler_0019_174786.jpg
+train,10603,180,Worm eating Warbler,fallback_empty_mask,181.Worm_eating_Warbler/Worm_Eating_Warbler_0054_176130.jpg
+train,10643,180,Worm eating Warbler,fallback_empty_mask,181.Worm_eating_Warbler/Worm_Eating_Warbler_0011_795566.jpg
+train,10644,180,Worm eating Warbler,fallback_empty_mask,181.Worm_eating_Warbler/Worm_Eating_Warbler_0062_795568.jpg
+train,10724,182,Northern Waterthrush,fallback_empty_mask,183.Northern_Waterthrush/Northern_Waterthrush_0089_177167.jpg
+train,10725,182,Northern Waterthrush,fallback_empty_mask,183.Northern_Waterthrush/Northern_Waterthrush_0046_176984.jpg
+train,10729,182,Northern Waterthrush,fallback_empty_mask,183.Northern_Waterthrush/Northern_Waterthrush_0021_177187.jpg
+train,10744,182,Northern Waterthrush,fallback_empty_mask,183.Northern_Waterthrush/Northern_Waterthrush_0096_177007.jpg
+train,10756,182,Northern Waterthrush,fallback_empty_mask,183.Northern_Waterthrush/Northern_Waterthrush_0014_177305.jpg
+train,10759,182,Northern Waterthrush,fallback_empty_mask,183.Northern_Waterthrush/Northern_Waterthrush_0073_177063.jpg
+train,10762,182,Northern Waterthrush,fallback_empty_mask,183.Northern_Waterthrush/Northern_Waterthrush_0110_177074.jpg
+train,10766,182,Northern Waterthrush,fallback_empty_mask,183.Northern_Waterthrush/Northern_Waterthrush_0013_177343.jpg
+train,10767,182,Northern Waterthrush,fallback_empty_mask,183.Northern_Waterthrush/Northern_Waterthrush_0016_177345.jpg
+train,10768,182,Northern Waterthrush,fallback_empty_mask,183.Northern_Waterthrush/Northern_Waterthrush_0063_177346.jpg
+train,10776,182,Northern Waterthrush,fallback_empty_mask,183.Northern_Waterthrush/Northern_Waterthrush_0048_177129.jpg
+train,10787,183,Louisiana Waterthrush,fallback_empty_mask,184.Louisiana_Waterthrush/Louisiana_Waterthrush_0047_177523.jpg
+train,10792,183,Louisiana Waterthrush,fallback_empty_mask,184.Louisiana_Waterthrush/Louisiana_Waterthrush_0003_177479.jpg
+train,10795,183,Louisiana Waterthrush,fallback_empty_mask,184.Louisiana_Waterthrush/Louisiana_Waterthrush_0026_177503.jpg
+train,10797,183,Louisiana Waterthrush,fallback_empty_mask,184.Louisiana_Waterthrush/Louisiana_Waterthrush_0016_795240.jpg
+train,10801,183,Louisiana Waterthrush,fallback_empty_mask,184.Louisiana_Waterthrush/Louisiana_Waterthrush_0056_795245.jpg
+train,10805,183,Louisiana Waterthrush,fallback_empty_mask,184.Louisiana_Waterthrush/Louisiana_Waterthrush_0021_795250.jpg
+train,10808,183,Louisiana Waterthrush,fallback_empty_mask,184.Louisiana_Waterthrush/Louisiana_Waterthrush_0044_177526.jpg
+train,10970,186,American Three toed Woodpecker,fallback_empty_mask,187.American_Three_toed_Woodpecker/American_Three_Toed_Woodpecker_0028_796175.jpg
+train,11153,189,Red cockaded Woodpecker,fallback_empty_mask,190.Red_cockaded_Woodpecker/Red_Cockaded_Woodpecker_0002_794696.jpg
+train,11154,189,Red cockaded Woodpecker,fallback_empty_mask,190.Red_cockaded_Woodpecker/Red_Cockaded_Woodpecker_0012_794697.jpg
+train,11158,189,Red cockaded Woodpecker,fallback_empty_mask,190.Red_cockaded_Woodpecker/Red_Cockaded_Woodpecker_0018_794705.jpg
+train,11163,189,Red cockaded Woodpecker,fallback_empty_mask,190.Red_cockaded_Woodpecker/Red_Cockaded_Woodpecker_0025_794710.jpg
+train,11167,189,Red cockaded Woodpecker,fallback_empty_mask,190.Red_cockaded_Woodpecker/Red_Cockaded_Woodpecker_0016_182493.jpg
+train,11179,189,Red cockaded Woodpecker,fallback_empty_mask,190.Red_cockaded_Woodpecker/Red_Cockaded_Woodpecker_0060_182377.jpg
+train,11312,192,Bewick Wren,fallback_empty_mask,193.Bewick_Wren/Bewick_Wren_0139_184839.jpg
+train,11315,192,Bewick Wren,fallback_empty_mask,193.Bewick_Wren/Bewick_Wren_0032_184870.jpg
+train,11326,192,Bewick Wren,fallback_empty_mask,193.Bewick_Wren/Bewick_Wren_0050_184919.jpg
+train,11365,192,Bewick Wren,fallback_empty_mask,193.Bewick_Wren/Bewick_Wren_0014_184810.jpg
+train,11367,192,Bewick Wren,fallback_empty_mask,193.Bewick_Wren/Bewick_Wren_0104_185256.jpg
+train,11408,193,Cactus Wren,fallback_empty_mask,194.Cactus_Wren/Cactus_Wren_0020_186012.jpg
+train,11412,193,Cactus Wren,fallback_empty_mask,194.Cactus_Wren/Cactus_Wren_0069_186033.jpg
+train,11414,193,Cactus Wren,fallback_empty_mask,194.Cactus_Wren/Cactus_Wren_0097_186015.jpg
+train,11424,193,Cactus Wren,fallback_empty_mask,194.Cactus_Wren/Cactus_Wren_0064_185826.jpg
+train,11466,194,Carolina Wren,fallback_empty_mask,195.Carolina_Wren/Carolina_Wren_0045_186165.jpg
+train,11513,195,House Wren,fallback_empty_mask,196.House_Wren/House_Wren_0123_187095.jpg
+train,11569,196,Marsh Wren,fallback_empty_mask,197.Marsh_Wren/Marsh_Wren_0006_188126.jpg
+train,11572,196,Marsh Wren,fallback_empty_mask,197.Marsh_Wren/Marsh_Wren_0095_188371.jpg
+train,11582,196,Marsh Wren,fallback_empty_mask,197.Marsh_Wren/Marsh_Wren_0097_188214.jpg
+train,11609,197,Rock Wren,fallback_empty_mask,198.Rock_Wren/Rock_Wren_0127_188931.jpg
+train,11611,197,Rock Wren,fallback_empty_mask,198.Rock_Wren/Rock_Wren_0034_187656.jpg
+train,11622,197,Rock Wren,fallback_empty_mask,198.Rock_Wren/Rock_Wren_0096_188966.jpg
+train,11637,197,Rock Wren,fallback_empty_mask,198.Rock_Wren/Rock_Wren_0066_189034.jpg
+train,11638,197,Rock Wren,fallback_empty_mask,198.Rock_Wren/Rock_Wren_0094_189037.jpg
+train,11639,197,Rock Wren,fallback_empty_mask,198.Rock_Wren/Rock_Wren_0036_189245.jpg
+train,11654,197,Rock Wren,fallback_empty_mask,198.Rock_Wren/Rock_Wren_0058_189346.jpg
+train,11661,197,Rock Wren,fallback_empty_mask,198.Rock_Wren/Rock_Wren_0040_189159.jpg
+train,11662,197,Rock Wren,fallback_empty_mask,198.Rock_Wren/Rock_Wren_0104_189161.jpg
+train,11663,197,Rock Wren,fallback_empty_mask,198.Rock_Wren/Rock_Wren_0009_189162.jpg
+train,11665,197,Rock Wren,fallback_empty_mask,198.Rock_Wren/Rock_Wren_0100_189426.jpg
+train,11690,198,Winter Wren,fallback_empty_mask,199.Winter_Wren/Winter_Wren_0044_190068.jpg
+train,11726,198,Winter Wren,fallback_empty_mask,199.Winter_Wren/Winter_Wren_0077_190366.jpg
+test,985,17,Spotted Catbird,fallback_empty_mask,018.Spotted_Catbird/Spotted_Catbird_0042_19430.jpg
+test,1118,20,Eastern Towhee,fallback_empty_mask,021.Eastern_Towhee/Eastern_Towhee_0110_22549.jpg
+test,1143,20,Eastern Towhee,fallback_empty_mask,021.Eastern_Towhee/Eastern_Towhee_0105_22675.jpg
+test,1195,21,Chuck will Widow,fallback_empty_mask,022.Chuck_will_Widow/Chuck_Will_Widow_0022_796967.jpg
+test,1541,27,Brown Creeper,fallback_empty_mask,028.Brown_Creeper/Brown_Creeper_0032_24800.jpg
+test,1546,27,Brown Creeper,fallback_empty_mask,028.Brown_Creeper/Brown_Creeper_0004_24851.jpg
+test,1722,30,Black billed Cuckoo,fallback_empty_mask,031.Black_billed_Cuckoo/Black_Billed_Cuckoo_0052_26232.jpg
+test,1772,31,Mangrove Cuckoo,fallback_empty_mask,032.Mangrove_Cuckoo/Mangrove_Cuckoo_0015_26380.jpg
+test,1846,32,Yellow billed Cuckoo,fallback_empty_mask,033.Yellow_billed_Cuckoo/Yellow_Billed_Cuckoo_0043_26492.jpg
+test,3240,55,Pine Grosbeak,fallback_empty_mask,056.Pine_Grosbeak/Pine_Grosbeak_0033_38945.jpg
+test,3890,66,Anna Hummingbird,fallback_empty_mask,067.Anna_Hummingbird/Anna_Hummingbird_0050_56794.jpg
+test,5110,87,Western Meadowlark,fallback_empty_mask,088.Western_Meadowlark/Western_Meadowlark_0014_78421.jpg
+test,5294,90,Mockingbird,fallback_empty_mask,091.Mockingbird/Mockingbird_0106_81381.jpg
+test,5437,92,Clark Nutcracker,fallback_empty_mask,093.Clark_Nutcracker/Clark_Nutcracker_0121_85435.jpg
+test,5746,98,Ovenbird,fallback_empty_mask,099.Ovenbird/Ovenbird_0108_92675.jpg
+test,5749,98,Ovenbird,fallback_empty_mask,099.Ovenbird/Ovenbird_0019_92699.jpg
+test,5760,98,Ovenbird,fallback_empty_mask,099.Ovenbird/Ovenbird_0026_92850.jpg
+test,5774,98,Ovenbird,fallback_empty_mask,099.Ovenbird/Ovenbird_0099_93148.jpg
+test,5804,98,Ovenbird,fallback_empty_mask,099.Ovenbird/Ovenbird_0102_93172.jpg
+test,5967,101,Western Wood Pewee,fallback_empty_mask,102.Western_Wood_Pewee/Western_Wood_Pewee_0030_98272.jpg
+test,6047,103,American Pipit,fallback_empty_mask,104.American_Pipit/American_Pipit_0072_99631.jpg
+test,6077,103,American Pipit,fallback_empty_mask,104.American_Pipit/American_Pipit_0098_99986.jpg
+test,6079,103,American Pipit,fallback_empty_mask,104.American_Pipit/American_Pipit_0085_100246.jpg
+test,6084,103,American Pipit,fallback_empty_mask,104.American_Pipit/American_Pipit_0091_100276.jpg
+test,6120,104,Whip poor Will,fallback_empty_mask,105.Whip_poor_Will/Whip_Poor_Will_0043_796442.jpg
+test,6392,109,Geococcyx,fallback_empty_mask,110.Geococcyx/Geococcyx_0084_104574.jpg
+test,6432,109,Geococcyx,fallback_empty_mask,110.Geococcyx/Geococcyx_0027_104291.jpg
+test,6537,111,Great Grey Shrike,fallback_empty_mask,112.Great_Grey_Shrike/Great_Grey_Shrike_0038_106617.jpg
+test,6559,111,Great Grey Shrike,fallback_empty_mask,112.Great_Grey_Shrike/Great_Grey_Shrike_0060_797008.jpg
+test,6566,112,Baird Sparrow,fallback_empty_mask,113.Baird_Sparrow/Baird_Sparrow_0008_106929.jpg
+test,6680,114,Brewer Sparrow,fallback_empty_mask,115.Brewer_Sparrow/Brewer_Sparrow_0058_796701.jpg
+test,6694,114,Brewer Sparrow,fallback_empty_mask,115.Brewer_Sparrow/Brewer_Sparrow_0001_796718.jpg
+test,6798,116,Clay colored Sparrow,fallback_empty_mask,117.Clay_colored_Sparrow/Clay_Colored_Sparrow_0095_110635.jpg
+test,6892,117,House Sparrow,fallback_empty_mask,118.House_Sparrow/House_Sparrow_0082_112478.jpg
+test,6983,119,Fox Sparrow,fallback_empty_mask,120.Fox_Sparrow/Fox_Sparrow_0092_114774.jpg
+test,7051,120,Grasshopper Sparrow,fallback_empty_mask,121.Grasshopper_Sparrow/Grasshopper_Sparrow_0078_116052.jpg
+test,7104,121,Harris Sparrow,fallback_empty_mask,122.Harris_Sparrow/Harris_Sparrow_0085_116534.jpg
+test,7108,121,Harris Sparrow,fallback_empty_mask,122.Harris_Sparrow/Harris_Sparrow_0052_116544.jpg
+test,7114,121,Harris Sparrow,fallback_empty_mask,122.Harris_Sparrow/Harris_Sparrow_0004_116581.jpg
+test,7115,121,Harris Sparrow,fallback_empty_mask,122.Harris_Sparrow/Harris_Sparrow_0083_116588.jpg
+test,7117,121,Harris Sparrow,fallback_empty_mask,122.Harris_Sparrow/Harris_Sparrow_0011_116597.jpg
+test,7286,124,Lincoln Sparrow,fallback_empty_mask,125.Lincoln_Sparrow/Lincoln_Sparrow_0128_117851.jpg
+test,7375,125,Nelson Sharp tailed Sparrow,fallback_empty_mask,126.Nelson_Sharp_tailed_Sparrow/Nelson_Sharp_Tailed_Sparrow_0017_796910.jpg
+test,7482,127,Seaside Sparrow,fallback_empty_mask,128.Seaside_Sparrow/Seaside_Sparrow_0001_120720.jpg
+test,7483,127,Seaside Sparrow,fallback_empty_mask,128.Seaside_Sparrow/Seaside_Sparrow_0022_120721.jpg
+test,7658,130,Vesper Sparrow,fallback_empty_mask,131.Vesper_Sparrow/Vesper_Sparrow_0079_125579.jpg
+test,7667,130,Vesper Sparrow,fallback_empty_mask,131.Vesper_Sparrow/Vesper_Sparrow_0011_125608.jpg
+test,7679,130,Vesper Sparrow,fallback_empty_mask,131.Vesper_Sparrow/Vesper_Sparrow_0056_125657.jpg
+test,7758,132,White throated Sparrow,fallback_empty_mask,133.White_throated_Sparrow/White_Throated_Sparrow_0112_129101.jpg
+test,7803,132,White throated Sparrow,fallback_empty_mask,133.White_throated_Sparrow/White_Throated_Sparrow_0020_129007.jpg
+test,8724,148,Brown Thrasher,fallback_empty_mask,149.Brown_Thrasher/Brown_Thrasher_0019_155216.jpg
+test,8740,148,Brown Thrasher,fallback_empty_mask,149.Brown_Thrasher/Brown_Thrasher_0024_155363.jpg
+test,8744,148,Brown Thrasher,fallback_empty_mask,149.Brown_Thrasher/Brown_Thrasher_0001_155380.jpg
+test,8761,148,Brown Thrasher,fallback_empty_mask,149.Brown_Thrasher/Brown_Thrasher_0100_155129.jpg
+test,8771,149,Sage Thrasher,fallback_empty_mask,150.Sage_Thrasher/Sage_Thrasher_0098_796448.jpg
+test,8808,149,Sage Thrasher,fallback_empty_mask,150.Sage_Thrasher/Sage_Thrasher_0085_155562.jpg
+test,8839,150,Black capped Vireo,fallback_empty_mask,151.Black_capped_Vireo/Black_Capped_Vireo_0028_155799.jpg
+test,8932,151,Blue headed Vireo,fallback_empty_mask,152.Blue_headed_Vireo/Blue_Headed_Vireo_0116_156049.jpg
+test,8956,152,Philadelphia Vireo,fallback_empty_mask,153.Philadelphia_Vireo/Philadelphia_Vireo_0021_794765.jpg
+test,9105,154,Warbling Vireo,fallback_empty_mask,155.Warbling_Vireo/Warbling_Vireo_0053_158675.jpg
+test,9549,162,Cape May Warbler,fallback_empty_mask,163.Cape_May_Warbler/Cape_May_Warbler_0015_163159.jpg
+test,9707,164,Chestnut sided Warbler,fallback_empty_mask,165.Chestnut_sided_Warbler/Chestnut_Sided_Warbler_0075_164231.jpg
+test,9964,169,Mourning Warbler,fallback_empty_mask,170.Mourning_Warbler/Mourning_Warbler_0002_166520.jpg
+test,10449,177,Swainson Warbler,fallback_empty_mask,178.Swainson_Warbler/Swainson_Warbler_0026_794884.jpg
+test,10455,177,Swainson Warbler,fallback_empty_mask,178.Swainson_Warbler/Swainson_Warbler_0018_174715.jpg
+test,10509,178,Tennessee Warbler,fallback_empty_mask,179.Tennessee_Warbler/Tennessee_Warbler_0071_175084.jpg
+test,10540,178,Tennessee Warbler,fallback_empty_mask,179.Tennessee_Warbler/Tennessee_Warbler_0052_175089.jpg
+test,10738,182,Northern Waterthrush,fallback_empty_mask,183.Northern_Waterthrush/Northern_Waterthrush_0084_177239.jpg
+test,10748,182,Northern Waterthrush,fallback_empty_mask,183.Northern_Waterthrush/Northern_Waterthrush_0036_177274.jpg
+test,10749,182,Northern Waterthrush,fallback_empty_mask,183.Northern_Waterthrush/Northern_Waterthrush_0005_177023.jpg
+test,10751,182,Northern Waterthrush,fallback_empty_mask,183.Northern_Waterthrush/Northern_Waterthrush_0027_177286.jpg
+test,11132,189,Red cockaded Woodpecker,fallback_empty_mask,190.Red_cockaded_Woodpecker/Red_Cockaded_Woodpecker_0052_794752.jpg
+test,11474,194,Carolina Wren,fallback_empty_mask,195.Carolina_Wren/Carolina_Wren_0107_186972.jpg
+test,11603,196,Marsh Wren,fallback_empty_mask,197.Marsh_Wren/Marsh_Wren_0048_188370.jpg
+test,11627,197,Rock Wren,fallback_empty_mask,198.Rock_Wren/Rock_Wren_0087_188988.jpg
+test,11643,197,Rock Wren,fallback_empty_mask,198.Rock_Wren/Rock_Wren_0111_189443.jpg
+test,11769,199,Common Yellowthroat,fallback_empty_mask,200.Common_Yellowthroat/Common_Yellowthroat_0018_190904.jpg

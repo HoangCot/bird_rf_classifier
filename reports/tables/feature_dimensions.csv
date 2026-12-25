@@ -1,0 +1,5 @@
+block,start,stop,dim,slice,calculation
+HSV,0,512,512,0:512,8 x 8 x 8 = 512
+HOG,512,2276,1764,512:2276,7 x 7 blocks x 2 x 2 cells x 9 orientations = 1764
+LBP,2276,2316,40,2276:2316,2 x 2 regions x 10 uniform levels = 40
+TOTAL,0,2316,2316,0:2316,512 + 1764 + 40 = 2316

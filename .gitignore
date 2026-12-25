@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# IDE
+.idea/
+.vscode/
+
+# Dữ liệu gốc và dữ liệu lớn sinh ra từ pipeline
+dataset/
+data/processed/
+data/features/
+data/trial/
