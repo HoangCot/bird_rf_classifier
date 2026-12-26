@@ -1,13 +1,23 @@
-# Python
+# Python & môi trường ảo
 __pycache__/
 *.py[cod]
+*$py.class
 .pytest_cache/
+.mypy_cache/
 .venv/
 venv/
+env/
 
-# IDE
+# IDE & hệ điều hành
 .idea/
 .vscode/
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+
+# Bí mật cấu hình Streamlit (nếu có)
+.streamlit/secrets.toml
 
 # Dữ liệu gốc và dữ liệu lớn sinh ra từ pipeline
 dataset/
