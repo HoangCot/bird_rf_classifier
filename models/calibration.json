@@ -1,0 +1,18 @@
+{
+  "method": "oob_temperature_scaling_brier",
+  "created_at_utc": "2026-12-26T04:12:59.851146+00:00",
+  "fitted_on": "X_train (Out-Of-Bag predictions of 500 RF trees — zero test leakage)",
+  "n_oob_samples": 9429,
+  "n_classes": 200,
+  "temperature": 0.451549,
+  "oob_metrics": {
+    "brier_raw": 0.9358,
+    "brier_calibrated": 0.8782,
+    "nll_smooth_raw": 3.8504,
+    "nll_smooth_calibrated": 3.5441,
+    "ece_raw": 0.1665,
+    "ece_calibrated": 0.031,
+    "mean_top1_prob_raw": 0.0709,
+    "mean_top1_prob_calibrated": 0.2469
+  }
+}

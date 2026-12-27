@@ -1,23 +1,30 @@
-# Bird RF Classifier — môi trường đã chạy toàn bộ 11.787 ảnh: Python 3.12.6
-# Cài đặt: python -m pip install -r requirements.txt
+# Bird RF Classifier — Đồ án Khai phá Dữ liệu (Python 3.12+)
+# Cài đặt toàn bộ môi trường (tiền xử lý, huấn luyện RF, đánh giá & Web Streamlit):
+#   python -m pip install -r requirements.txt
 
-# Tiền xử lý, trích xuất đặc trưng và build_features.py (src/, scripts/)
-numpy==2.5.5
+# 1. Xử lý dữ liệu, tiền xử lý ảnh & trích xuất đặc trưng (src/, scripts/)
+numpy>=2.5.0,<3.0
+pandas>=3.0.0,<4.0
 opencv-python==5.1.0.95
 scikit-image==0.26.0
-pandas==3.1.2
+Pillow>=12.0.0,<14.0
 
-# Đọc/ghi ảnh trong scripts/clean_step*.py và tests/
-Pillow==13.0.0
+# 2. Chọn lọc đặc trưng (Information Gain) & Huấn luyện / Suy luận Random Forest
+# Lưu ý: Khóa scikit-learn==1.10.0 khớp chính xác phiên bản đã lưu models/rf_model.joblib
+scikit-learn==1.10.0
+joblib>=1.5.0,<2.0
+scipy>=1.15.0,<2.0
 
-# Kiểm thử (pytest -q)
+# 3. Trực quan hóa báo cáo & Ứng dụng Web Streamlit (app/)
+streamlit>=1.50.0,<2.0
+streamlit-cropper==0.3.1
+plotly>=6.0.0,<8.0
+matplotlib>=3.10.0,<4.0
+seaborn>=0.13.0,<1.0
+
+# 4. Kiểm thử tự động (pytest -q)
 pytest==9.2.0
 
-# Ghi chú:
-# - Trên máy chủ không cần giao diện có thể thay opencv-python bằng
-#   opencv-python-headless==5.1.0.95 (không cài đồng thời cả hai).
-# - scipy, imageio, tifffile, networkx, lazy-loader, packaging, iniconfig, pluggy
-#   được cài tự động làm phụ thuộc của scikit-image / pytest.
-# - scripts/clean_step5.py (tạo splits.csv) và giai đoạn huấn luyện Random Forest
-#   cần thêm scikit-learn; gói này chưa cài trong môi trường hiện tại nên không
-#   khóa phiên bản ở đây.
+# Ghi chú triển khai:
+# - Trên môi trường server không có giao diện đồ họa, có thể thay opencv-python
+#   bằng opencv-python-headless==5.1.0.95 (không cài đồng thời cả hai).
