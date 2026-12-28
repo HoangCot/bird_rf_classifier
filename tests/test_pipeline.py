@@ -548,5 +548,51 @@ def test_multi_trace_charts_reserve_top_margin_for_legend() -> None:
     assert (fig_rel.layout.margin.t or 0) >= 75
 
 
+def test_charts_parse_vietnamese_dang_model_metrics_schema() -> None:
+    """Đảm bảo charts.py đọc trực tiếp schema tiếng Việt từ models/model_metrics.json của Đăng."""
+    from app.components.charts import plot_ablation_study, plot_model_comparison
+
+    metrics_path = DEFAULT_MODELS_DIR / "model_metrics.json"
+    if metrics_path.is_file():
+        payload = json.loads(metrics_path.read_text(encoding="utf-8"))
+        models_raw = payload["models"]
+        ablation_raw = payload["ablation"]
+    else:
+        models_raw = [
+            {
+                "mo_hinh": "RandomForest",
+                "dac_trung": "IG 1100",
+                "test_top1": 0.274,
+                "test_top3": 0.444,
+                "test_macro_f1": 0.252,
+            },
+            {
+                "mo_hinh": "DecisionTree",
+                "dac_trung": "IG 1100",
+                "test_top1": 0.069,
+                "test_top3": 0.110,
+                "test_macro_f1": 0.067,
+            },
+        ]
+        ablation_raw = [
+            {"nhom": "HSV", "so_chieu": 512, "test_top1": 0.219, "test_top3": 0.376, "test_macro_f1": 0.200},
+            {"nhom": "HOG", "so_chieu": 1764, "test_top1": 0.118, "test_top3": 0.214, "test_macro_f1": 0.101},
+        ]
+
+    fig_cmp = plot_model_comparison(models_raw)
+    assert fig_cmp is not None
+    assert len(fig_cmp.data) == 3
+    assert len(fig_cmp.data[0].x) == len(models_raw)
+    assert len(set(fig_cmp.data[0].x)) == len(models_raw)
+    assert any("IG 1100" in str(lbl) for lbl in fig_cmp.data[0].x)
+
+    fig_abl = plot_ablation_study(ablation_raw)
+    assert fig_abl is not None
+    assert len(fig_abl.data) == 3
+    assert len(fig_abl.data[0].x) == len(ablation_raw)
+    assert any("HSV" in str(lbl) for lbl in fig_abl.data[0].x)
+
+
+
 
 

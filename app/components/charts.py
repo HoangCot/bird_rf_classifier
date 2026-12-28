@@ -612,20 +612,39 @@ def _normalize_metrics_records(raw: Any) -> pd.DataFrame:
         return pd.DataFrame()
 
     df = pd.DataFrame(rows)
+
+    # Hỗ trợ trực tiếp schema tiếng Việt từ models/model_metrics.json của Đăng
+    if "name" not in df.columns:
+        if "mo_hinh" in df.columns and "dac_trung" in df.columns:
+            df["name"] = df["mo_hinh"].astype(str) + " · " + df["dac_trung"].astype(str)
+        elif "nhom" in df.columns and "so_chieu" in df.columns:
+            df["name"] = [
+                f"{n} ({int(d):,})" if pd.notna(d) else str(n)
+                for n, d in zip(df["nhom"], df["so_chieu"])
+            ]
+
     rename_candidates = {
         "model": "name",
         "model_name": "name",
+        "mo_hinh": "name",
+        "nhom": "name",
         "experiment": "name",
         "feature_set": "name",
+        "test_top1": "top1_acc",
         "top1": "top1_acc",
         "top1_accuracy": "top1_acc",
         "top_1_accuracy": "top1_acc",
         "accuracy": "top1_acc",
+        "cv_top1": "top1_acc",
+        "test_top3": "top3_acc",
         "top3": "top3_acc",
         "top3_accuracy": "top3_acc",
         "top_3_accuracy": "top3_acc",
+        "cv_top3": "top3_acc",
+        "test_macro_f1": "macro_f1",
         "f1_macro": "macro_f1",
         "macro_f1_score": "macro_f1",
+        "cv_macro_f1": "macro_f1",
     }
     for old_col, new_col in rename_candidates.items():
         if old_col in df.columns and new_col not in df.columns:
@@ -634,7 +653,7 @@ def _normalize_metrics_records(raw: Any) -> pd.DataFrame:
 
 
 def plot_model_comparison(raw_comparison: Any) -> go.Figure | None:
-    """Biểu đồ đối chứng mô hình (RF vs DT vs k-NN, trước & sau IG) từ ``model_metrics.json``."""
+    """Biểu đồ đối chứng mô hình (RF vs DT vs k-NN, trước & sau IG/PCA) từ ``model_metrics.json``."""
     df = _normalize_metrics_records(raw_comparison)
     if df.empty or "name" not in df.columns:
         return None
@@ -649,29 +668,42 @@ def plot_model_comparison(raw_comparison: Any) -> go.Figure | None:
         return None
 
     fig = go.Figure()
+    max_val = 0.0
+    compact_text = len(df) >= 6
     for col, label, color in available:
         vals = pd.to_numeric(df[col], errors="coerce").fillna(0.0)
         if vals.max() <= 1.0:
             vals = vals * 100.0
+        max_val = max(max_val, float(vals.max()))
         fig.add_trace(
             go.Bar(
                 name=label,
                 x=df["name"].astype(str),
                 y=vals,
                 marker_color=color,
-                text=[f"{v:.2f}%" for v in vals],
+                text=[f"{v:.1f}%" if compact_text else f"{v:.2f}%" for v in vals],
                 textposition="outside",
+                textfont=dict(size=10 if compact_text else 11.5),
+                hovertemplate="<b>%{x}</b><br>" + label + ": <b>%{y:.2f}%</b><extra></extra>",
             )
         )
 
     _apply_clean_style(
         fig,
-        title="Đối chứng mô hình: Random Forest vs Decision Tree vs k-NN",
-        height=410,
+        title="Đối chứng mô hình: Random Forest vs Decision Tree vs k-NN (Tập Test)",
+        height=460 if compact_text else 410,
         top_legend=True,
     )
     fig.update_layout(barmode="group")
-    fig.update_yaxes(title="Điểm số (%)", ticksuffix="%", showgrid=True, gridcolor="#F1F5F9")
+    if compact_text:
+        fig.update_xaxes(tickangle=-25, automargin=True)
+    fig.update_yaxes(
+        title="Điểm số (%)",
+        ticksuffix="%",
+        range=[0, max(max_val * 1.18, 10.0)],
+        showgrid=True,
+        gridcolor="#F1F5F9",
+    )
     return fig
 
 
@@ -691,10 +723,12 @@ def plot_ablation_study(raw_ablation: Any) -> go.Figure | None:
         return None
 
     fig = go.Figure()
+    max_val = 0.0
     for col, label, color in available:
         vals = pd.to_numeric(df[col], errors="coerce").fillna(0.0)
         if vals.max() <= 1.0:
             vals = vals * 100.0
+        max_val = max(max_val, float(vals.max()))
         fig.add_trace(
             go.Bar(
                 name=label,
@@ -703,17 +737,24 @@ def plot_ablation_study(raw_ablation: Any) -> go.Figure | None:
                 marker_color=color,
                 text=[f"{v:.2f}%" for v in vals],
                 textposition="outside",
+                hovertemplate="<b>%{x}</b><br>" + label + ": <b>%{y:.2f}%</b><extra></extra>",
             )
         )
 
     _apply_clean_style(
         fig,
         title="Ablation Study: Đóng góp từng nhóm đặc trưng (HSV / HOG / LBP)",
-        height=410,
+        height=420,
         top_legend=True,
     )
     fig.update_layout(barmode="group")
-    fig.update_yaxes(title="Điểm số (%)", ticksuffix="%", showgrid=True, gridcolor="#F1F5F9")
+    fig.update_yaxes(
+        title="Điểm số (%)",
+        ticksuffix="%",
+        range=[0, max(max_val * 1.18, 10.0)],
+        showgrid=True,
+        gridcolor="#F1F5F9",
+    )
     return fig
 
 

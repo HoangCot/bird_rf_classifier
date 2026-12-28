@@ -267,6 +267,30 @@ with tab_compare:
     if model_metrics is not None:
         st.success(f"Đã tự động nạp kết quả đối chứng từ `{MODEL_METRICS_PATH.relative_to(PROJECT_ROOT)}`.")
 
+        headline_cards: list[tuple[str, str, str]] = []
+        if "main_model" in model_metrics:
+            headline_cards.append(("Mô hình tốt nhất", str(model_metrics["main_model"]), f"{model_metrics.get('n_classes', 200)} loài chim"))
+        if "top1_acc" in model_metrics and "top3_acc" in model_metrics:
+            headline_cards.append(
+                (
+                    "Top-1 / Top-3 (Test)",
+                    f"{float(model_metrics['top1_acc']) * 100:.2f}% / {float(model_metrics['top3_acc']) * 100:.2f}%",
+                    f"Trên {int(model_metrics.get('n_test', 2358)):,} ảnh kiểm thử",
+                )
+            )
+        if "macro_f1" in model_metrics:
+            headline_cards.append(("Macro F1-score", f"{float(model_metrics['macro_f1']) * 100:.2f}%", "Trung bình 200 loài"))
+        if "same_group_error_rate" in model_metrics:
+            headline_cards.append(
+                (
+                    "Nhầm trong cùng họ chim",
+                    f"{float(model_metrics['same_group_error_rate']) * 100:.2f}%",
+                    "Tỷ lệ lỗi cùng nhóm loài (Gull, Warbler...)",
+                )
+            )
+        if headline_cards:
+            render_stat_grid(headline_cards)
+
         comp_payload: Any = (
             model_metrics.get("model_comparison")
             or model_metrics.get("models")
