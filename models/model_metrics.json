@@ -1,0 +1,213 @@
+{
+  "main_model": "RandomForest + IG",
+  "n_train": 9429,
+  "n_test": 2358,
+  "n_classes": 200,
+  "top1_acc": 0.273960983884648,
+  "top3_acc": 0.4393553859202714,
+  "macro_f1": 0.2539799299657409,
+  "same_group_error_rate": 0.20969626168224298,
+  "models": [
+    {
+      "mo_hinh": "RandomForest",
+      "dac_trung": "Tất cả 2316",
+      "tham_so": "{\"n_estimators\": 500, \"max_depth\": null, \"max_features\": \"sqrt\", \"min_samples_split\": 5, \"min_samples_leaf\": 1, \"class_weight\": \"balanced_subsample\"}",
+      "cv_top1": 0.2536846961134817,
+      "cv_top3": 0.41754106061415824,
+      "cv_macro_f1": 0.23046132164493863,
+      "test_top1": 0.27184054283290926,
+      "test_top3": 0.4368108566581849,
+      "test_macro_f1": 0.25187770012213995
+    },
+    {
+      "mo_hinh": "RandomForest",
+      "dac_trung": "IG 1100",
+      "tham_so": "{\"n_estimators\": 500, \"max_depth\": null, \"max_features\": \"sqrt\", \"min_samples_split\": 5, \"min_samples_leaf\": 1, \"class_weight\": \"balanced_subsample\"}",
+      "cv_top1": 0.25633631589458555,
+      "cv_top3": 0.4172224769416418,
+      "cv_macro_f1": 0.2337759195350137,
+      "test_top1": 0.273960983884648,
+      "test_top3": 0.4440203562340967,
+      "test_macro_f1": 0.25239718964013885
+    },
+    {
+      "mo_hinh": "RandomForest",
+      "dac_trung": "PCA 300",
+      "tham_so": "{\"n_estimators\": 500, \"max_depth\": null, \"max_features\": \"sqrt\", \"min_samples_split\": 5, \"min_samples_leaf\": 1, \"class_weight\": \"balanced_subsample\"}",
+      "cv_top1": 0.13702321447156346,
+      "cv_top3": 0.24774530183313598,
+      "cv_macro_f1": 0.11564687871965973,
+      "test_top1": 0.13401187446988974,
+      "test_top3": 0.2544529262086514,
+      "test_macro_f1": 0.11638065387069214
+    },
+    {
+      "mo_hinh": "DecisionTree",
+      "dac_trung": "Tất cả 2316",
+      "tham_so": "{\"max_depth\": null, \"min_samples_leaf\": 1}",
+      "cv_top1": 0.07063308870892884,
+      "cv_top3": 0.08017816607643645,
+      "cv_macro_f1": 0.069070991771189,
+      "test_top1": 0.061068702290076333,
+      "test_top3": 0.06997455470737914,
+      "test_macro_f1": 0.06047700944031608
+    },
+    {
+      "mo_hinh": "DecisionTree",
+      "dac_trung": "IG 1100",
+      "tham_so": "{\"max_depth\": null, \"min_samples_leaf\": 5}",
+      "cv_top1": 0.0728599115076608,
+      "cv_top3": 0.11454002829729601,
+      "cv_macro_f1": 0.07020715914135467,
+      "test_top1": 0.06870229007633588,
+      "test_top3": 0.1102629346904156,
+      "test_macro_f1": 0.06687943551051395
+    },
+    {
+      "mo_hinh": "DecisionTree",
+      "dac_trung": "PCA 300",
+      "tham_so": "{\"max_depth\": 20, \"min_samples_leaf\": 5}",
+      "cv_top1": 0.036907043663909136,
+      "cv_top3": 0.06670814686465397,
+      "cv_macro_f1": 0.03360169868735644,
+      "test_top1": 0.033927056827820185,
+      "test_top3": 0.0631891433418151,
+      "test_macro_f1": 0.03255749328648633
+    },
+    {
+      "mo_hinh": "kNN",
+      "dac_trung": "Tất cả 2316",
+      "tham_so": "{\"n_neighbors\": 11, \"metric\": \"cosine\"}",
+      "cv_top1": 0.13617463313371456,
+      "cv_top3": 0.23947349027174963,
+      "cv_macro_f1": 0.12812873197838823,
+      "test_top1": 0.14079728583545378,
+      "test_top3": 0.24766751484308736,
+      "test_macro_f1": 0.13699588856825826
+    },
+    {
+      "mo_hinh": "kNN",
+      "dac_trung": "IG 1100",
+      "tham_so": "{\"n_neighbors\": 11, \"metric\": \"cosine\"}",
+      "cv_top1": 0.1451893752935915,
+      "cv_top3": 0.26089555597435804,
+      "cv_macro_f1": 0.13532232960737123,
+      "test_top1": 0.15860899067005937,
+      "test_top3": 0.27565733672603904,
+      "test_macro_f1": 0.1505929521438104
+    },
+    {
+      "mo_hinh": "kNN",
+      "dac_trung": "PCA 300",
+      "tham_so": "{\"n_neighbors\": 11, \"metric\": \"cosine\"}",
+      "cv_top1": 0.1334173626132525,
+      "cv_top3": 0.2360802338042986,
+      "cv_macro_f1": 0.1250769225750771,
+      "test_top1": 0.14037319762510603,
+      "test_top3": 0.2383375742154368,
+      "test_macro_f1": 0.1372556868830848
+    }
+  ],
+  "ablation": [
+    {
+      "nhom": "HSV",
+      "so_chieu": 512,
+      "test_top1": 0.21882951653944022,
+      "test_top3": 0.3761662425784563,
+      "test_macro_f1": 0.20002382326812737
+    },
+    {
+      "nhom": "HOG",
+      "so_chieu": 1764,
+      "test_top1": 0.1183206106870229,
+      "test_top3": 0.21374045801526717,
+      "test_macro_f1": 0.1010116616377335
+    },
+    {
+      "nhom": "LBP",
+      "so_chieu": 40,
+      "test_top1": 0.07124681933842239,
+      "test_top3": 0.1361323155216285,
+      "test_macro_f1": 0.057955376125502875
+    },
+    {
+      "nhom": "HSV+HOG+LBP",
+      "so_chieu": 2316,
+      "test_top1": 0.27184054283290926,
+      "test_top3": 0.4368108566581849,
+      "test_macro_f1": 0.25187770012213995
+    }
+  ],
+  "top_confused_pairs": [
+    {
+      "loai_that": "Red cockaded Woodpecker",
+      "bi_doan_thanh": "American Three toed Woodpecker",
+      "so_anh_nham": 4,
+      "tong_anh_test": 11,
+      "ti_le_nham": 0.364
+    },
+    {
+      "loai_that": "Ring billed Gull",
+      "bi_doan_thanh": "Ivory Gull",
+      "so_anh_nham": 4,
+      "tong_anh_test": 12,
+      "ti_le_nham": 0.333
+    },
+    {
+      "loai_that": "Anna Hummingbird",
+      "bi_doan_thanh": "Purple Finch",
+      "so_anh_nham": 4,
+      "tong_anh_test": 12,
+      "ti_le_nham": 0.333
+    },
+    {
+      "loai_that": "Florida Jay",
+      "bi_doan_thanh": "Indigo Bunting",
+      "so_anh_nham": 4,
+      "tong_anh_test": 12,
+      "ti_le_nham": 0.333
+    },
+    {
+      "loai_that": "Red breasted Merganser",
+      "bi_doan_thanh": "Pied billed Grebe",
+      "so_anh_nham": 4,
+      "tong_anh_test": 12,
+      "ti_le_nham": 0.333
+    },
+    {
+      "loai_that": "Elegant Tern",
+      "bi_doan_thanh": "Caspian Tern",
+      "so_anh_nham": 4,
+      "tong_anh_test": 12,
+      "ti_le_nham": 0.333
+    },
+    {
+      "loai_that": "Blue winged Warbler",
+      "bi_doan_thanh": "Magnolia Warbler",
+      "so_anh_nham": 4,
+      "tong_anh_test": 12,
+      "ti_le_nham": 0.333
+    },
+    {
+      "loai_that": "Rock Wren",
+      "bi_doan_thanh": "Cactus Wren",
+      "so_anh_nham": 4,
+      "tong_anh_test": 12,
+      "ti_le_nham": 0.333
+    },
+    {
+      "loai_that": "Whip poor Will",
+      "bi_doan_thanh": "Chuck will Widow",
+      "so_anh_nham": 3,
+      "tong_anh_test": 10,
+      "ti_le_nham": 0.3
+    },
+    {
+      "loai_that": "Lazuli Bunting",
+      "bi_doan_thanh": "White breasted Kingfisher",
+      "so_anh_nham": 3,
+      "tong_anh_test": 11,
+      "ti_le_nham": 0.273
+    }
+  ]
+}
