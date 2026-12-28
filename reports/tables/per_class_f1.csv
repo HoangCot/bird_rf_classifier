@@ -1,0 +1,201 @@
+﻿class_id,loai,f1
+25,Bronzed Cowbird,0.0
+26,Shiny Cowbird,0.0
+22,Brandt Cormorant,0.0
+32,Yellow billed Cuckoo,0.0
+61,Herring Gull,0.0
+63,Ring billed Gull,0.0
+35,Northern Flicker,0.0
+112,Baird Sparrow,0.0
+124,Lincoln Sparrow,0.0
+120,Grasshopper Sparrow,0.0
+110,Loggerhead Shrike,0.0
+121,Harris Sparrow,0.0
+116,Clay colored Sparrow,0.0
+118,Field Sparrow,0.0
+90,Mockingbird,0.0
+67,Ruby throated Hummingbird,0.0
+103,American Pipit,0.0
+101,Western Wood Pewee,0.0
+113,Black throated Sparrow,0.0
+195,House Wren,0.0
+177,Swainson Warbler,0.0
+164,Chestnut sided Warbler,0.0
+174,Pine Warbler,0.0
+171,Nashville Warbler,0.0
+160,Blue winged Warbler,0.0
+149,Sage Thrasher,0.0
+153,Red eyed Vireo,0.0
+152,Philadelphia Vireo,0.0
+156,Yellow throated Vireo,0.0
+159,Black throated Blue Warbler,0.0
+134,Bank Swallow,0.0
+128,Song Sparrow,0.0
+5,Least Auklet,0.06666666666666667
+197,Rock Wren,0.06896551724137931
+111,Great Grey Shrike,0.07407407407407407
+125,Nelson Sharp tailed Sparrow,0.07692307692307693
+93,White breasted Nuthatch,0.07692307692307693
+155,White eyed Vireo,0.08333333333333333
+8,Brewer Blackbird,0.08333333333333333
+64,Slaty backed Gull,0.08333333333333333
+117,House Sparrow,0.08333333333333333
+95,Hooded Oriole,0.08333333333333333
+42,Yellow bellied Flycatcher,0.08695652173913043
+66,Anna Hummingbird,0.09090909090909091
+115,Chipping Sparrow,0.09090909090909091
+143,Common Tern,0.1
+107,White necked Raven,0.1
+182,Northern Waterthrush,0.10526315789473684
+79,Green Kingfisher,0.10526315789473684
+75,Dark eyed Junco,0.10526315789473684
+38,Least Flycatcher,0.10526315789473684
+33,Gray crowned Rosy Finch,0.10526315789473684
+131,White crowned Sparrow,0.10526315789473684
+37,Great Crested Flycatcher,0.1111111111111111
+70,Long tailed Jaeger,0.11764705882352941
+19,Yellow breasted Chat,0.11764705882352941
+183,Louisiana Waterthrush,0.11764705882352941
+132,White throated Sparrow,0.11764705882352941
+151,Blue headed Vireo,0.11764705882352941
+136,Cliff Swallow,0.11764705882352941
+10,Rusty Blackbird,0.11764705882352941
+58,California Gull,0.11764705882352941
+77,Gray Kingbird,0.13333333333333333
+36,Acadian Flycatcher,0.13793103448275862
+102,Sayornis,0.14285714285714285
+158,Black and white Warbler,0.14285714285714285
+21,Chuck will Widow,0.14285714285714285
+57,Pigeon Guillemot,0.14285714285714285
+20,Eastern Towhee,0.14285714285714285
+154,Warbling Vireo,0.14814814814814814
+31,Mangrove Cuckoo,0.15384615384615385
+150,Black capped Vireo,0.15384615384615385
+83,Red legged Kittiwake,0.15384615384615385
+59,Glaucous winged Gull,0.16
+178,Tennessee Warbler,0.16
+123,Le Conte Sparrow,0.16666666666666666
+48,Boat tailed Grackle,0.16666666666666666
+169,Mourning Warbler,0.16666666666666666
+81,Ringed Kingfisher,0.17391304347826086
+122,Henslow Sparrow,0.17647058823529413
+30,Black billed Cuckoo,0.18181818181818182
+127,Seaside Sparrow,0.18181818181818182
+0,Black footed Albatross,0.19047619047619047
+130,Vesper Sparrow,0.2
+192,Bewick Wren,0.2
+161,Canada Warbler,0.2
+198,Winter Wren,0.20408163265306123
+98,Ovenbird,0.21052631578947367
+199,Common Yellowthroat,0.21428571428571427
+24,Pelagic Cormorant,0.21428571428571427
+194,Carolina Wren,0.21428571428571427
+2,Sooty Albatross,0.2222222222222222
+92,Clark Nutcracker,0.2222222222222222
+71,Pomarine Jaeger,0.2222222222222222
+184,Bohemian Waxwing,0.2222222222222222
+44,Northern Fulmar,0.22857142857142856
+129,Tree Sparrow,0.23529411764705882
+68,Rufous Hummingbird,0.24
+18,Gray Catbird,0.24
+50,Horned Grebe,0.24
+172,Orange crowned Warbler,0.25
+34,Purple Finch,0.25
+1,Laysan Albatross,0.25
+109,Geococcyx,0.25
+147,Green tailed Towhee,0.25
+157,Bay breasted Warbler,0.2608695652173913
+179,Wilson Warbler,0.2608695652173913
+175,Prairie Warbler,0.2727272727272727
+114,Brewer Sparrow,0.2727272727272727
+39,Olive sided Flycatcher,0.27586206896551724
+137,Tree Swallow,0.27586206896551724
+167,Kentucky Warbler,0.27586206896551724
+3,Groove billed Ani,0.2857142857142857
+148,Brown Thrasher,0.2857142857142857
+104,Whip poor Will,0.2857142857142857
+76,Tropical Kingbird,0.2857142857142857
+142,Caspian Tern,0.2962962962962963
+126,Savannah Sparrow,0.2962962962962963
+168,Magnolia Warbler,0.3
+189,Red cockaded Woodpecker,0.3
+65,Western Gull,0.3
+29,Fish Crow,0.30303030303030304
+7,Rhinoceros Auklet,0.3076923076923077
+166,Hooded Warbler,0.3076923076923077
+87,Western Meadowlark,0.3125
+119,Fox Sparrow,0.3125
+28,American Crow,0.3125
+78,Belted Kingfisher,0.3157894736842105
+196,Marsh Wren,0.3157894736842105
+186,American Three toed Woodpecker,0.3181818181818182
+135,Barn Swallow,0.32
+106,Common Raven,0.3225806451612903
+60,Heermann Gull,0.3225806451612903
+146,Least Tern,0.3333333333333333
+144,Elegant Tern,0.3333333333333333
+180,Worm eating Warbler,0.3333333333333333
+14,Lazuli Bunting,0.3333333333333333
+97,Scott Oriole,0.3333333333333333
+86,Mallard,0.3333333333333333
+62,Ivory Gull,0.35
+84,Horned Lark,0.35714285714285715
+170,Myrtle Warbler,0.37037037037037035
+185,Cedar Waxwing,0.37037037037037035
+47,European Goldfinch,0.37037037037037035
+141,Black Tern,0.375
+191,Downy Woodpecker,0.375
+49,Eared Grebe,0.38095238095238093
+145,Forsters Tern,0.38095238095238093
+52,Western Grebe,0.38461538461538464
+99,Brown Pelican,0.38461538461538464
+181,Yellow Warbler,0.3888888888888889
+16,Cardinal,0.4
+43,Frigatebird,0.4
+45,Gadwall,0.4
+40,Scissor tailed Flycatcher,0.4
+173,Palm Warbler,0.4
+96,Orchard Oriole,0.4166666666666667
+12,Bobolink,0.4166666666666667
+27,Brown Creeper,0.42105263157894735
+89,Red breasted Merganser,0.42105263157894735
+55,Pine Grosbeak,0.42105263157894735
+162,Cape May Warbler,0.42857142857142855
+51,Pied billed Grebe,0.4444444444444444
+17,Spotted Catbird,0.45161290322580644
+80,Pied Kingfisher,0.45161290322580644
+165,Golden winged Warbler,0.45161290322580644
+187,Pileated Woodpecker,0.45454545454545453
+72,Blue Jay,0.46153846153846156
+188,Red bellied Woodpecker,0.46153846153846156
+85,Pacific Loon,0.4666666666666667
+82,White breasted Kingfisher,0.4666666666666667
+91,Nighthawk,0.4666666666666667
+163,Cerulean Warbler,0.48484848484848486
+13,Indigo Bunting,0.48484848484848486
+138,Scarlet Tanager,0.5
+176,Prothonotary Warbler,0.5
+46,American Goldfinch,0.5
+23,Red faced Cormorant,0.5
+105,Horned Puffin,0.5
+193,Cactus Wren,0.5
+41,Vermilion Flycatcher,0.5185185185185185
+15,Painted Bunting,0.5217391304347826
+94,Baltimore Oriole,0.5333333333333333
+100,White Pelican,0.5333333333333333
+139,Summer Tanager,0.5384615384615384
+69,Green Violetear,0.5454545454545454
+88,Hooded Merganser,0.5454545454545454
+73,Florida Jay,0.5454545454545454
+4,Crested Auklet,0.5714285714285714
+140,Artic Tern,0.5833333333333334
+54,Evening Grosbeak,0.5833333333333334
+9,Red winged Blackbird,0.5925925925925926
+190,Red headed Woodpecker,0.6060606060606061
+11,Yellow headed Blackbird,0.6086956521739131
+56,Rose breasted Grosbeak,0.6086956521739131
+6,Parakeet Auklet,0.6153846153846154
+74,Green Jay,0.6206896551724138
+108,American Redstart,0.631578947368421
+53,Blue Grosbeak,0.64
+133,Cape Glossy Starling,0.7586206896551724
